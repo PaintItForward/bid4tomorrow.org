@@ -479,30 +479,313 @@
 </section>
 
 <!-- ═══════════════ CAUSES ═══════════════ -->
-<section class="section causes-section" id="causes">
-  <div class="container">
-    <div class="section-header fade-up" style="margin-bottom:2rem; text-align:left;">
-      <h2>Our Sole Beneficiary</h2>
-      <p>100% of Bid For Tomorrow's charitable proceeds go to Holland Bloorview Kids Rehabilitation Hospital, supporting youth health, rehabilitation, and inclusion.</p>
-    </div>
 
-    <div class="causes-grid">
-      <div class="cause-card fade-up">
-        <div class="cause-logo-box" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M12 21s-8-5.5-8-11a5 5 0 019-3 5 5 0 019 3c0 5.5-8 11-8 11z"/></svg>
+<!-- ═══════════════ OUR SOLE BENEFICIARY ═══════════════ -->
+<style>
+  .beneficiary-section {
+    padding: 110px 0;
+    background: var(--section-alt);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .beneficiary-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .beneficiary-content {
+    max-width: 590px;
+  }
+
+  .beneficiary-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--terracotta);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+
+  .beneficiary-eyebrow::before {
+    content: "";
+    width: 27px;
+    height: 2px;
+    background: var(--terracotta);
+  }
+
+  .beneficiary-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+    color: var(--text-heading);
+    margin: 0 0 1.35rem;
+  }
+
+  .beneficiary-heading em {
+    color: var(--terracotta);
+    font-weight: 500;
+  }
+
+  .beneficiary-lede {
+    font-size: 1.08rem;
+    line-height: 1.8;
+    color: var(--text-body);
+    margin-bottom: 1.2rem;
+  }
+
+  .beneficiary-description {
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 1.8rem;
+  }
+
+  .beneficiary-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .beneficiary-fact {
+    padding: 1.15rem 1.25rem;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--terracotta);
+    border-radius: var(--radius-sm);
+  }
+
+  .beneficiary-fact strong {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.65rem;
+    color: var(--text-heading);
+    margin-bottom: 0.2rem;
+  }
+
+  .beneficiary-fact span {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .beneficiary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Image collage */
+  .beneficiary-gallery {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-rows: 220px 220px;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .beneficiary-photo-slot {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    border: 1px dashed var(--card-border);
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(145deg, var(--card-bg), var(--section-alt));
+    color: var(--text-muted);
+  }
+
+  .beneficiary-photo-main {
+    grid-row: 1 / 3;
+    min-height: 456px;
+  }
+
+  .beneficiary-photo-slot span {
+    max-width: 190px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .beneficiary-photo-slot strong {
+    display: block;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.1rem;
+    color: var(--text-heading);
+    margin-bottom: 0.35rem;
+  }
+
+  .beneficiary-photo-slot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .beneficiary-note {
+    margin-top: 2rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    background: var(--card-bg);
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+  }
+
+  .beneficiary-note strong {
+    color: var(--text-heading);
+  }
+
+  @media (max-width: 900px) {
+    .beneficiary-layout {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .beneficiary-content {
+      max-width: 720px;
+    }
+
+    .beneficiary-gallery {
+      grid-template-rows: 240px 240px;
+    }
+
+    .beneficiary-photo-main {
+      min-height: 496px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .beneficiary-section {
+      padding: 75px 0;
+    }
+
+    .beneficiary-facts {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .beneficiary-fact {
+      padding: 0.9rem;
+    }
+
+    .beneficiary-gallery {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 220px 145px;
+      gap: 0.65rem;
+    }
+
+    .beneficiary-photo-main {
+      grid-column: 1 / 3;
+      grid-row: 1;
+      min-height: 0;
+    }
+
+    .beneficiary-photo-slot {
+      padding: 0.7rem;
+    }
+
+    .beneficiary-photo-slot span {
+      font-size: 0.75rem;
+    }
+  }
+</style>
+
+<section class="section beneficiary-section" id="causes">
+  <div class="container">
+
+    <div class="beneficiary-layout">
+
+      <!-- TEXT CONTENT -->
+      <div class="beneficiary-content fade-up">
+
+        <span class="beneficiary-eyebrow">Our Sole Beneficiary</span>
+
+        <h2 class="beneficiary-heading">
+          Creating a more inclusive world with
+          <em>Holland Bloorview.</em>
+        </h2>
+
+        <p class="beneficiary-lede">
+          Every young person deserves the opportunity to grow, participate,
+          and reach their full potential. That's why Bid For Tomorrow proudly
+          supports Holland Bloorview Kids Rehabilitation Hospital.
+        </p>
+
+        <p class="beneficiary-description">
+          Based in Toronto, Holland Bloorview works with children, youth,
+          and families to support rehabilitation, development, and
+          participation in everyday life. Its work helps build a world
+          where people of all abilities can belong and thrive.
+        </p>
+
+        <div class="beneficiary-facts">
+          <div class="beneficiary-fact">
+            <strong>100%</strong>
+            <span>Of our charitable proceeds support our sole beneficiary</span>
+          </div>
+
+          <div class="beneficiary-fact">
+            <strong>50/50</strong>
+            <span>Sale proceeds are shared between the hospital and student artist</span>
+          </div>
         </div>
-        <div class="cause-name">Holland Bloorview</div>
-        <div class="cause-desc">
-          Pioneering pediatric rehabilitation hospital creating an inclusive world of belonging for children and youth with disabilities.
-        </div>
-        <a href="https://hollandbloorview.ca/" target="_blank" rel="noopener noreferrer"
-           style="display:inline-block; margin-top:1rem; font-size:0.875rem; font-weight:600; text-decoration:underline; color:var(--terracotta);">
-          Learn more at hollandbloorview.ca &rarr;
+
+        <a
+          href="https://hollandbloorview.ca/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary beneficiary-link"
+        >
+          Discover Holland Bloorview &rarr;
         </a>
+
+        <div class="beneficiary-note">
+          <strong>Why this partnership matters:</strong>
+          Our auctions bring student creativity and community generosity
+          together to support children's rehabilitation and inclusion.
+          Holland Bloorview is the sole beneficiary of our charitable proceeds.
+        </div>
+
       </div>
+
+      <!-- IMAGE COLLAGE
+           Replace each placeholder div with an img element when
+           you have approved Holland Bloorview photographs or logos.
+      -->
+      <div class="beneficiary-gallery fade-up fade-up-delay-1">
+
+        <div class="beneficiary-photo-slot beneficiary-photo-main">
+          <img src="Stock Images\Holland Bloorview.jpg" alt="Holland Bloorview Kids Rehabilitation Hospital building exterior">
+        </div>
+
+        <div class="beneficiary-photo-slot">
+          <img src="Stock Images\Holland Bloorview Logo.jpg" alt="Holland Bloorview Kids Rehabilitation Hospital logo">
+        </div>
+
+        <div class="beneficiary-photo-slot">
+          <img src="Stock Images\Holland Bloorview 1.jpg" alt="Holland Bloorview Kids Rehabilitation Hospital community impact">
+        </div>
+
+      </div>
+
     </div>
   </div>
 </section>
+
 
 <!-- ═══════════════ GET INVOLVED ═══════════════ -->
 <section class="section involved-section" id="get-involved">

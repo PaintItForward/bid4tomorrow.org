@@ -8,257 +8,327 @@
     <!-- Supabase JS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <style>
-        :root {
-            --bg: #0f1115;
-            --panel: #171a21;
-            --panel-2: #1e222b;
-            --border: #2a2f3a;
-            --text: #e8eaed;
-            --muted: #9aa3af;
-            --accent: #c9a227;
-            --accent-hover: #d9b23a;
-            --danger: #e5484d;
-            --success: #2f9e44;
-        }
+<style>
+/* Account page — Bid For Tomorrow brand theme */
+* {
+    box-sizing: border-box;
+}
 
-        * { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: block;
+    padding: 0;
+    background: var(--hero-bg-base);
+    color: var(--text-body);
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background: var(--bg);
-            color: var(--text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                         Roboto, Helvetica, Arial, sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-        }
+.account-page {
+    width: min(1100px, calc(100% - 48px));
+    margin: 64px auto 80px;
+}
 
-        .account-card {
-            position: relative;
-            width: 100%;
-            max-width: 480px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 32px;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.35);
-        }
+.account-page-header {
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--card-border);
+}
 
-        .back-link {
-            position: absolute;
-            top: 14px;
-            left: 14px;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 6px 10px 6px 6px;
-            border-radius: 8px;
-            color: var(--muted);
-            text-decoration: none;
-            font-size: 13px;
-            transition: color 0.15s, background 0.15s;
-        }
+.account-eyebrow {
+    margin: 0 0 10px;
+    color: var(--terracotta);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
 
-        .back-link:hover {
-            color: var(--text);
-            background: var(--panel-2);
-        }
+.account-page-header h1 {
+    margin: 0 0 8px;
+    color: var(--text-heading);
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+}
 
-        .back-link svg {
-            width: 18px;
-            height: 18px;
-            stroke: currentColor;
-            stroke-width: 2;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
+.account-subtitle {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
 
-        .account-header {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 24px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-            margin-top: 8px;
-        }
+.account-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+    align-items: start;
+    gap: 24px;
+}
 
-        .avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            background: var(--accent);
-            color: #1a1a1a;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
+.account-section {
+    padding: 28px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+}
 
-        .account-header-text h1 {
-            margin: 0 0 4px;
-            font-size: 18px;
-            font-weight: 600;
-        }
+.section-heading {
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--card-border);
+}
 
-        .account-header-text p {
-            margin: 0;
-            font-size: 13px;
-            color: var(--muted);
-            word-break: break-all;
-        }
+.section-heading h2 {
+    margin: 0 0 7px;
+    color: var(--text-heading);
+    font-size: 19px;
+    font-weight: 700;
+}
 
-        .form-group {
-            margin-bottom: 18px;
-        }
+.section-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
 
-        .form-group label {
-            display: block;
-            font-size: 13px;
-            color: var(--muted);
-            margin-bottom: 6px;
-        }
+.form-group {
+    margin-bottom: 22px;
+}
 
-        .form-group input {
-            width: 100%;
-            padding: 11px 13px;
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            font-size: 14px;
-            transition: border-color 0.15s, background 0.15s;
-        }
+.form-group label,
+.detail-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
 
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--accent);
-            background: #21252e;
-        }
+.form-group input {
+    width: 100%;
+    padding: 13px 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-sm);
+    color: var(--input-text);
+    font: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
 
-        .form-group input:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+.form-group input:focus {
+    outline: none;
+    border-color: var(--terracotta);
+}
 
-        .form-hint {
-            display: block;
-            margin-top: 6px;
-            font-size: 12px;
-            color: var(--muted);
-        }
+.form-group input:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
 
-        .save-btn {
-            width: 100%;
-            padding: 12px;
-            margin-top: 8px;
-            background: var(--accent);
-            color: #1a1a1a;
-            border: none;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.15s;
-        }
+.form-hint {
+    display: block;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
 
-        .save-btn:hover:not(:disabled) { background: var(--accent-hover); }
-        .save-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.save-btn {
+    padding: 12px 22px;
+    margin-top: 4px;
+    background: var(--crimson);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
 
-        #profileLoading {
-            text-align: center;
-            color: var(--muted);
-            padding: 24px 0;
-            font-size: 14px;
-        }
+.save-btn:hover:not(:disabled) {
+    background: var(--crimson-dark);
+}
 
-        #profileForm { display: none; }
+.save-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
-        #toastContainer {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 9999;
-        }
+.detail-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--card-border);
+}
 
-        .toast {
-            padding: 12px 18px;
-            border-radius: 8px;
-            font-size: 14px;
-            color: #fff;
-            background: var(--panel-2);
-            border-left: 4px solid var(--accent);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
-            animation: toast-in 0.2s ease;
-            max-width: 320px;
-        }
+.detail-row:last-child {
+    border-bottom: none;
+}
 
-        .toast.success { border-left-color: var(--success); }
-        .toast.error   { border-left-color: var(--danger); }
+.detail-row .form-group {
+    margin: 0;
+}
 
-        @keyframes toast-in {
-            from { transform: translateX(20px); opacity: 0; }
-            to   { transform: translateX(0);    opacity: 1; }
-        }
-    </style>
-  <link rel="stylesheet" href="nav.css">
+#profileLoading {
+    padding: 30px 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+#profileForm {
+    display: none;
+}
+
+#toastContainer {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.toast {
+    max-width: 320px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    color: white;
+    background: var(--card-bg);
+    border-left: 4px solid var(--terracotta);
+    box-shadow: var(--shadow-md);
+    font-size: 14px;
+    animation: toast-in 0.2s ease;
+}
+
+.toast.success {
+    border-left-color: #2f9e44;
+}
+
+.toast.error {
+    border-left-color: #e5484d;
+}
+
+@keyframes toast-in {
+    from {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@media (max-width: 700px) {
+    .account-page {
+        width: calc(100% - 32px);
+        margin: 40px auto 60px;
+    }
+
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-section {
+        padding: 22px;
+    }
+}
+/* Mobile */
+@media (max-width: 600px) {
+    .account-card {
+        width: calc(100% - 28px);
+        margin: 28px auto;
+        padding: 24px 20px;
+    }
+
+    .account-header-text h1 {
+        font-size: 22px;
+    }
+
+    #toastContainer {
+        left: 14px;
+        right: 14px;
+    }
+
+    .toast {
+        max-width: none;
+    }
+}
+</style>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="nav.css">
 </head>
 <body>
+<div id="toastContainer"></div>
 
-    <div id="toastContainer"></div>
-
-    <div class="account-card">
-
-        <a href="index.html" class="back-link" id="backLink" aria-label="Go back">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-            Back
-        </a>
-
-        <div class="account-header">
-            <div class="avatar" id="avatarDisplay">U</div>
-            <div class="account-header-text">
-                <h1>My Account</h1>
-                <p id="userEmailDisplay">—</p>
-            </div>
+<main class="account-page">
+    <header class="account-page-header">
+        <div>
+            <p class="account-eyebrow">YOUR ACCOUNT</p>
+            <h1>Account settings</h1>
+            <p class="account-subtitle" id="userEmailDisplay">—</p>
         </div>
+    </header>
 
-        <div id="profileLoading">Loading your profile…</div>
+    <div id="profileLoading">Loading your profile…</div>
 
-        <form id="profileForm">
-            <div class="form-group">
-                <label for="fullNameInput">Full Name</label>
-                <input type="text" id="fullNameInput" autocomplete="name" />
-            </div>
+    <form id="profileForm">
+        <div class="account-grid">
 
-            <div class="form-group">
-                <label for="emailInput">Email</label>
-                <input type="email" id="emailInput" autocomplete="email" />
-                <span class="form-hint">
-                    Changing this sends a confirmation link to the new address.
-                    Your login email updates after you confirm.
-                </span>
-            </div>
+            <section class="account-section profile-section">
+                <div class="section-heading">
+                    <h2>Personal information</h2>
+                    <p>Manage the information associated with your account.</p>
+                </div>
 
-            <div class="form-group">
-                <label for="createdAtDisplay">Member Since</label>
-                <input type="text" id="createdAtDisplay" disabled />
-            </div>
+                <div class="form-group">
+                    <label for="fullNameInput">Full name</label>
+                    <input type="text" id="fullNameInput" autocomplete="name">
+                </div>
 
-            <button type="submit" class="save-btn" id="saveBtn">Save Changes</button>
-        </form>
-    </div>
+                <div class="form-group">
+                    <label for="emailInput">Email address</label>
+                    <input type="email" id="emailInput" autocomplete="email">
+                    <span class="form-hint">
+                        Changing this sends a confirmation link to the new address.
+                        Your login email updates after you confirm.
+                    </span>
+                </div>
+
+                <button type="submit" class="save-btn" id="saveBtn">
+                    Save changes
+                </button>
+            </section>
+
+            <section class="account-section details-section">
+                <div class="section-heading">
+                    <h2>Account information</h2>
+                    <p>Details about your membership.</p>
+                </div>
+
+                <div class="detail-row">
+                    <div>
+                        <span class="detail-label">Account status</span>
+                        <span class="detail-value">Active</span>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="form-group">
+                        <label for="createdAtDisplay">Member since</label>
+                        <input type="text" id="createdAtDisplay" disabled>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </form>
+</main>
+
+<!-- Kept for compatibility with the existing account-page JavaScript -->
+<a href="index.html" id="backLink" hidden></a>
+<div id="avatarDisplay" hidden>U</div>
 
     <script>
         // Supabase config
@@ -415,6 +485,6 @@
 
         checkAuthAndLoadProfile();
     </script>
-<script src="site.js" data-nav-only></script>
+<script src="site.js"></script>
 </body>
 </html>

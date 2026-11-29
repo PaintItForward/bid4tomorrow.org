@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <link rel="canonical" href="https://bid4tomorrow.org/signup.html">
   <meta charset="UTF-8" />
@@ -226,6 +227,7 @@
   </style>
   <link rel="stylesheet" href="nav.css">
 </head>
+
 <body>
   <div class="signup-container">
     <div class="logo">
@@ -259,22 +261,27 @@
         <div class="error-message" id="passwordError">Passwords do not match</div>
       </div>
 
+
       <div class="consent-group">
         <div class="consent-group-title">Required</div>
+
         <label class="checkbox-label">
-          <input type="checkbox" id="agreeTerms">
-          <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Bidder Terms &amp; Conditions</a>.</span>
+          <input type="checkbox" id="agreeWebsiteTerms">
+          <span>I agree to the <a href="/website-terms.html" target="_blank" rel="noopener">Website Terms of
+              Use</a>.</span>
         </label>
+
         <label class="checkbox-label">
           <input type="checkbox" id="ackPrivacy">
-          <span>I have read and acknowledge the <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.</span>
+          <span>I have read and acknowledge the <a href="/privacy.html" target="_blank" rel="noopener">Privacy
+              Policy</a>.</span>
         </label>
-        <label class="checkbox-label">
-          <input type="checkbox" id="ackBinding">
-          <span>I understand that placing a bid is a binding commitment to purchase the artwork if I win.</span>
-        </label>
-        <div class="consent-error" id="consentError">Please accept all required items to continue.</div>
+
+        <div class="consent-error" id="consentError">
+          Please accept both required items to continue.
+        </div>
       </div>
+
 
       <div class="consent-group">
         <div class="consent-group-title">Optional</div>
@@ -318,9 +325,8 @@
       const password = document.getElementById('password').value;
       const confirmPassword = document.getElementById('confirmPassword').value;
 
-      const agreeTerms = document.getElementById('agreeTerms').checked;
+      const agreeWebsiteTerms = document.getElementById('agreeWebsiteTerms').checked;
       const ackPrivacy = document.getElementById('ackPrivacy').checked;
-      const ackBinding = document.getElementById('ackBinding').checked;
       const optMarketing = document.getElementById('optMarketing').checked;
 
       // Validate required fields
@@ -338,7 +344,7 @@
       }
 
       // Validate required consents
-      if (!agreeTerms || !ackPrivacy || !ackBinding) {
+      if (!agreeWebsiteTerms || !ackPrivacy) {
         consentError.style.display = 'block';
         return;
       }
@@ -357,9 +363,8 @@
             data: {
               full_name: fullName,
               consent_v1: {
-                bidder_terms: agreeTerms,
+                website_terms: agreeWebsiteTerms,
                 privacy_notice: ackPrivacy,
-                binding_bids: ackBinding,
                 marketing: optMarketing,
                 document_version: CONSENT_DOCUMENT_VERSION
               }
@@ -384,7 +389,7 @@
     });
 
     // Real-time password matching check
-    document.getElementById('confirmPassword').addEventListener('input', function() {
+    document.getElementById('confirmPassword').addEventListener('input', function () {
       const password = document.getElementById('password').value;
       if (this.value !== password) {
         passwordError.style.display = 'block';
@@ -393,18 +398,19 @@
       }
     });
 
-    // Clear consent error when a required box is checked
-    ['agreeTerms', 'ackPrivacy', 'ackBinding'].forEach((id) => {
+    // Clear consent error when both required boxes are checked
+    ['agreeWebsiteTerms', 'ackPrivacy'].forEach((id) => {
       document.getElementById(id).addEventListener('change', () => {
-        const agreeTerms = document.getElementById('agreeTerms').checked;
+        const agreeWebsiteTerms = document.getElementById('agreeWebsiteTerms').checked;
         const ackPrivacy = document.getElementById('ackPrivacy').checked;
-        const ackBinding = document.getElementById('ackBinding').checked;
-        if (agreeTerms && ackPrivacy && ackBinding) {
+
+        if (agreeWebsiteTerms && ackPrivacy) {
           consentError.style.display = 'none';
         }
       });
     });
   </script>
-<script src="site.js" data-nav-only></script>
+  <script src="site.js" data-nav-only></script>
 </body>
+
 </html>

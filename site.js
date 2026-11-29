@@ -22,15 +22,39 @@ function initSite() {
     ['My Account', 'account.html'], ['My Bids', 'my-bids.html'],
     ['Winning Bids', 'winning-bids.html'], ['Watchlist', 'watchlist.html']
   ];
-  var FOOTER = {                                // footer columns: every page should appear somewhere here or in NAV
-    'Explore': [['About Us', 'about.html'], ['Our Branches', 'branches.html'], ['Fall 26 Auction', 'auction.html'],
-    ['Gallery', 'index.html#artwork'], ['Causes We Support', 'index.html#causes'], ['FAQ', 'index.html#faq']],
-    'Get Involved': [['Submit Artwork', 'https://form.jotform.com/261786048210052'], ['Bid on Artwork', 'auction.html'],
-    ['Volunteer With Us', 'volunteer.html'], ['Volunteer Hours Policy', 'volunteer-hours-policy.html'],
-    ['Contact Us', 'index.html#contact']],
-    'Account': [['Log in', 'login.html'], ['Sign up', 'signup.html']].concat(ACCOUNT),
-    'Connect': [['Email Us', 'mailto:bid4tomorrow@gmail.com'], ['Instagram', 'https://www.instagram.com/bid4tomorrow/']]
-  };
+
+var FOOTER = {
+  'Explore': [
+    ['About Us', 'about.html'],
+    ['Our Branches', 'branches.html'],
+    ['Fall 26 Auction', 'auction.html'],
+    ['Gallery', 'index.html#artwork'],
+    ['Causes We Support', 'index.html#causes'],
+    ['FAQ', 'index.html#faq']
+  ],
+  'Get Involved': [
+    ['Submit Artwork', 'https://form.jotform.com/261786048210052'],
+    ['Bid on Artwork', 'auction.html'],
+    ['Volunteer With Us', 'volunteer.html'],
+    ['Volunteer Hours Policy', 'volunteer-hours-policy.html'],
+    ['Contact Us', 'index.html#contact']
+  ],
+  'Account': [
+    ['Log in', 'login.html'],
+    ['Sign up', 'signup.html']
+  ].concat(ACCOUNT),
+  'Connect': [
+    ['Email Us', 'mailto:bid4tomorrow@gmail.com'],
+    ['Instagram', 'https://www.instagram.com/bid4tomorrow/']
+  ],
+  'Legal': [
+    ['Bidder Terms & Conditions', 'terms.html'],
+    ['Payment & Refund Policy', 'payment-policy.html'],
+    ['Privacy Policy', 'privacy.html'],
+    ['Website Terms of Use', 'website-terms.html']
+  ]
+};
+
   var PARENT = {                                // pages that live "under" a nav item → highlight that item
     'artwork-detail.html': 'auction.html',
     'volunteer-hours-policy.html': 'volunteer.html',

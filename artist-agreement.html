@@ -1,15 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Artist Agreement (DRAFT) | Bid For Tomorrow</title>
-  <meta name="robots" content="noindex" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Participation Agreement (DRAFT) | Bid For Tomorrow</title>
+  <meta name="robots" content="noindex">
   <link rel="canonical" href="https://bid4tomorrow.org/artist-agreement.html">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="nav.css">
 
   <style>
     :root {
@@ -25,11 +27,13 @@
       --text-muted: #83544C;
       --card-bg: #FCF6EC;
       --border: #998731;
-      --radius-sm: 2px;
-      --radius-md: 4px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -42,8 +46,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: #7D2027;
-      color: #FCF6EC;
+      background: var(--crimson);
+      color: var(--white);
       text-align: center;
       padding: 0.75rem 1rem;
       font-weight: 600;
@@ -51,158 +55,885 @@
       letter-spacing: 0.03em;
     }
 
-    .draft-banner strong { text-transform: uppercase; }
+    .draft-banner strong {
+      text-transform: uppercase;
+    }
 
     .wrap {
-      max-width: 780px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 2.5rem 1.5rem 4rem;
     }
 
-    .back { display: inline-block; margin-bottom: 1.5rem; color: var(--crimson); font-weight: 600; text-decoration: none; }
-    .back:hover { text-decoration: underline; }
+    .back {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      color: var(--crimson);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--text-heading);
+    }
 
     h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2.2rem;
-      color: var(--text-heading);
-      margin-bottom: 0.35rem;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.4rem 0 0.8rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin: 1.5rem 0 0.65rem;
+    }
+
+    p, li {
+      font-size: 0.94rem;
+      color: var(--text-body);
+    }
+
+    p {
+      margin-bottom: 0.8rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+      margin: 0.5rem 0 1rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+      padding-left: 0.15rem;
     }
 
     .meta {
       font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--border);
     }
-
-    h2 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.25rem;
-      color: var(--text-heading);
-      margin: 2rem 0 0.75rem;
-    }
-
-    p, li { font-size: 0.95rem; color: var(--text-body); }
-
-    ul { padding-left: 1.25rem; margin-bottom: 1rem; }
-    li { margin-bottom: 0.4rem; }
 
     .notice {
       background: #FFF4E0;
       border-left: 4px solid var(--ochre-gold);
       padding: 1rem 1.25rem;
-      border-radius: var(--radius-sm);
+      border-radius: 3px;
       margin: 1rem 0 2rem;
       font-size: 0.9rem;
       color: var(--text-body);
     }
 
-    .placeholder {
-      background: #FCE9E9;
-      color: #7D2027;
-      padding: 0.1rem 0.4rem;
-      border-radius: 2px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      white-space: nowrap;
+    .subclause {
+      margin-left: 1.2rem;
     }
 
-    a { color: var(--crimson); }
+    .schedule {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 3px solid var(--crimson);
+    }
+
+    .schedule-intro {
+      margin-bottom: 1.5rem;
+    }
+
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      background: var(--white);
+      font-size: 0.9rem;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+      text-align: left;
+      vertical-align: top;
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+    }
+
+    .schedule-table th {
+      background: #F1D9A8;
+      color: var(--text-heading);
+      font-weight: 700;
+    }
+
+    .schedule-table td:first-child {
+      width: 42%;
+      font-weight: 600;
+    }
+
+    .field-line {
+      display: inline-block;
+      min-width: 180px;
+      border-bottom: 1px solid var(--text-muted);
+      min-height: 1.4rem;
+    }
+
+    .signature-section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 3px;
+      break-inside: avoid;
+    }
+
+    .signature-section h3 {
+      margin-top: 0;
+    }
+
+    .signature-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0.8rem 0;
+    }
+
+    .signature-field {
+      flex: 1 1 220px;
+      min-height: 2rem;
+      border-bottom: 1px solid var(--text-muted);
+    }
+
+    .signature-label {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      margin-top: 0.2rem;
+    }
+
+    .end-note {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    a {
+      color: var(--crimson);
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      .schedule-table th,
+      .schedule-table td {
+        padding: 0.55rem;
+        font-size: 0.82rem;
+      }
+
+      .field-line {
+        min-width: 120px;
+      }
+    }
+
+    @media print {
+      .draft-banner, .back {
+        position: static;
+      }
+
+      body {
+        background: white;
+      }
+
+      .wrap {
+        max-width: none;
+      }
+
+      .signature-section {
+        break-inside: avoid;
+      }
+    }
   </style>
-  <link rel="stylesheet" href="nav.css">
 </head>
+
 <body>
 
 <div class="draft-banner">
-  <strong>Draft</strong> — Not legal advice. Pending review by qualified counsel before launch. Do not rely on this text.
+  <strong>Draft</strong> — Pending review by qualified legal counsel. Not approved for execution or publication.
 </div>
 
 <main class="wrap">
-  <a class="back" href="/">← Back to Bid For Tomorrow</a>
 
-  <h1>Artist Agreement</h1>
+  <a class="back" href="index.html">← Back to Bid For Tomorrow</a>
+
+  <h1>Artist Participation, Consignment and Auction Agreement</h1>
+
   <div class="meta">
-    Version: v1.0-draft &nbsp;·&nbsp; Effective: TBD (pending legal review)
+    Bid For Tomorrow Association · Version: v1.1-draft · Effective Date: Date of last signature
   </div>
 
   <div class="notice">
-    This is an early draft prepared to support platform development. It has not been reviewed or approved by a lawyer and is subject to change. Do not treat this as a final agreement. Some items are intentionally left as <span class="placeholder">[TO BE CONFIRMED]</span> and must be resolved by counsel before use.
+    This document is a draft reproduced from the Bid For Tomorrow Legal Documents Compendium.
+    It has not been confirmed as legally approved or ready for electronic execution.
+    The agreement, its payment arrangements, beneficiary allocation, and guardian provisions
+    must be reviewed and approved before being used to obtain binding consent.
   </div>
 
-  <h2>1. Parties</h2>
-  <p>This agreement is between Bid For Tomorrow (“we”, “us”, “the organization”) and the submitting artist (the “artist”). Where the artist is under 18 years of age, this agreement is entered into by the artist’s parent or legal guardian (the “guardian”), who accepts these terms on the artist’s behalf. In that case, references to “the artist” include the guardian where the context requires.</p>
-
-  <h2>2. What this agreement covers</h2>
-  <p>The artist is submitting one or more original artworks to be considered for display and auction through the Bid For Tomorrow Fall 2026 auction. This agreement applies to each artwork submitted by the artist and accepted into the auction.</p>
-
-  <h2>3. Originality and authority</h2>
-  <p>The artist confirms that:</p>
-  <ul>
-    <li>Each submitted artwork is the artist’s own original creation.</li>
-    <li>The artist has the right to submit the artwork and to grant the permissions in this agreement.</li>
-    <li>The artwork does not knowingly infringe anyone else’s rights.</li>
-    <li>The artwork has not been sold or committed exclusively to another auction or buyer.</li>
-  </ul>
-
-  <h2>4. Display and promotional use</h2>
-  <p>The artist grants Bid For Tomorrow permission to:</p>
-  <ul>
-    <li>Display the artwork and its submitted image, title, medium, dimensions, and description on the auction site.</li>
-    <li>Use those materials to promote the auction, including on social media and in printed or digital materials related to the organization’s charitable activities.</li>
-    <li>Retain a record of the submitted materials for administrative and reporting purposes.</li>
-  </ul>
-  <p>This permission is limited to purposes connected to the auction and to the organization’s charitable activities. It does not transfer ownership of the artwork or its copyright.</p>
-
-  <h2>5. Proceeds arrangement</h2>
-  <p>The proceeds from a sold artwork are split as follows:</p>
-  <ul>
-    <li><strong>50%</strong> to the artist (paid to the guardian where the artist is a minor, or to the account designated by the artist or guardian).</li>
-    <li><strong>50%</strong> to Bid For Tomorrow in support of its charitable activities.</li>
-  </ul>
-  <p>This split is currently the same for all artworks in the Fall 2026 auction. If it changes for a future auction or branch, we will state the change clearly before bidding opens.</p>
-
-  <h2>6. Payment to the artist</h2>
-  <p>After the auction closes, after the winning bidder’s payment clears, and after any required administrative steps are complete, the artist’s share will be paid to the designated account. The exact timing and method are <span class="placeholder">[TO BE CONFIRMED]</span> and will be described in a follow-up communication or in an updated version of this agreement. For minor artists, payment is made to the parent or legal guardian.</p>
-
-  <h2>7. Delivery and fulfillment</h2>
-  <p>The artist or guardian is responsible for bringing the physical artwork to the offline auction event. At the event, the artwork is handed directly to the winning bidder. Shipping is not offered. If a winning bidder does not attend the event and cannot reasonably collect the artwork, we may, at our discretion, arrange an alternative handoff. Any cost the organization chooses to cover in such a case is discretionary and not a guaranteed service.</p>
-  
-  <h2>8. If the artwork does not sell</h2>
-  <p>If an artwork does not receive a qualifying bid, it will be <strong>returned to the artist or guardian at the offline event</strong>. It will not be re-listed in a future auction without a new agreement or an updated acceptance from the artist or guardian.</p>
-  
-  <h2>9. Withdrawal and cancellation</h2>
-  <p>The artist or guardian may withdraw an artwork before bidding opens on that artwork. Once bidding has opened, withdrawal is not normally permitted. If an artwork is withdrawn after bidding for reasons outside the organization’s control, any winning bids will be cancelled and any payment returned. The organization may also cancel a listing if it cannot be administered properly.</p>
-
-  <h2>10. Publication and approval</h2>
-  <p>An artwork is not published on the auction site until:</p>
-  <ul>
-    <li>This agreement has been accepted (and, for a minor artist, a parent or guardian consent has been recorded); and</li>
-    <li>An authorized administrator has approved the artwork for publication.</li>
-  </ul>
-  <p>Submission of an artwork through our intake channel does not by itself create a public listing.</p>
-
-  <h2>11. Privacy</h2>
-  <p>Our handling of personal information is described in the <a href="/privacy.html">Privacy Notice</a>. Guardian contact information collected for a minor artist is used only to verify consent and to administer payment and handoff. It is not published.</p>
-
-  <h2>12. Relationship to other terms</h2>
-  <p>This agreement is separate from the <a href="/terms.html">Bidder Terms &amp; Conditions</a>, which apply to bidders. If the artist or guardian is also a bidder, those terms apply to bidding activity.</p>
-
-  <h2>13. Governing law and jurisdiction</h2>
-  <p>This agreement will be governed by the laws of <span class="placeholder">[TO BE CONFIRMED]</span>, and, where applicable, the laws of the Commonwealth of Massachusetts, United States. The specific jurisdiction and any cross-border considerations must be confirmed by counsel, including because the organization operates in Canada and plans a branch in Lexington, Massachusetts.</p>
-
-  <h2>14. Changes to this agreement</h2>
-  <p>We may update this agreement. If we make a material change, we will publish a new version identifier and ask the artist or guardian to accept the updated version before the next submission or, where relevant, before the next bid on the affected artwork. Previous acceptances remain on record.</p>
-
-  <h2>15. Contact</h2>
-  <p>Questions about this agreement: <span class="placeholder">[CONTACT EMAIL TO BE CONFIRMED]</span>.</p>
-
-  <p style="margin-top:3rem; font-size:0.8rem; color:var(--text-muted);">
-    END OF DRAFT — v1.0-draft — Not for publication without legal review.
+  <p>
+    This Artist Participation, Consignment and Auction Agreement (the “Agreement”) is entered
+    into as of the date of the last signature below (the “Effective Date”) by and between:
   </p>
+
+  <p>
+    <strong>Bid For Tomorrow Association</strong>, a federally incorporated not-for-profit
+    corporation established under the Canada Not-for-profit Corporations Act, operating under
+    the name Bid 4 Tomorrow, with its registered office in Ontario, Canada (hereinafter referred
+    to as “B4T” or the “Organization”);
+  </p>
+
+  <p><strong>AND</strong></p>
+
+  <p><strong>Participating Artist Identification</strong></p>
+
+  <ul>
+    <li>Artist's Full Legal Name: ______________________________</li>
+    <li>Email Address: ________________________________________</li>
+    <li>Country and Province/State of Residence: __________________</li>
+  </ul>
+
+  <p>
+    (hereinafter referred to as the “Artist”).
+  </p>
+
+  <p>
+    B4T and the Artist are individually referred to as a “Party” and collectively as the
+    “Parties.” In consideration of the mutual promises, obligations, and benefits contained
+    herein, the Parties agree as follows:
+  </p>
+
+  <h2>1. Purpose of Agreement</h2>
+
+  <p>1.1. B4T organizes charitable art auctions and related exhibitions to provide artists with opportunities to showcase and sell their artwork while generating financial support for charitable and community-serving causes.</p>
+
+  <p>1.2. The Artist voluntarily agrees to submit one or more artworks (each an “Artwork”) for consideration and potential inclusion in an auction, exhibition, or related initiative organized by B4T.</p>
+
+  <p>1.3. This Agreement establishes the terms governing the submission, promotion, exhibition, consignment, sale, delivery, and distribution of proceeds associated with the Artwork.</p>
+
+  <p>1.4. Submission of an Artwork does not constitute an outright donation or transfer of ownership to B4T.</p>
+
+  <h2>2. Eligibility and Capacity</h2>
+
+  <p>2.1. The Artist represents that they have the legal capacity and authority necessary to enter into this Agreement and authorize the exhibition and sale of the Artwork.</p>
+
+  <p>2.2. Where the Artist is below the age of majority in their jurisdiction of residence, a parent or lawful guardian must execute the Parent or Legal Guardian Consent and Undertaking appended to this Agreement.</p>
+
+  <p>2.3. B4T reserves the right to request reasonable documentation necessary to verify the Artist's identity, eligibility, ownership of the Artwork, or parental or guardian authorization.</p>
+
+  <p>2.4. B4T may decline or suspend participation where sufficient authorization or verification has not been obtained.</p>
+
+  <h2>3. Submission and Acceptance of Artwork</h2>
+
+  <p>3.1. The Artist agrees to provide accurate and complete information concerning each submitted Artwork, including, where applicable:</p>
+
+  <ul>
+    <li>Title of the Artwork;</li>
+    <li>Medium and materials;</li>
+    <li>Dimensions and weight;</li>
+    <li>Date of creation;</li>
+    <li>Photographs or digital representations;</li>
+    <li>Description and artist statement;</li>
+    <li>Proposed starting bid and any agreed reserve price;</li>
+    <li>Physical condition and any known defects;</li>
+    <li>Special handling, installation, transportation, or storage requirements.</li>
+  </ul>
+
+  <p>3.2. B4T retains discretion to accept or reject submitted Artwork, acting reasonably and consistently with its organizational purposes, operational capacity, and applicable policies.</p>
+
+  <p>3.3. Submission does not guarantee acceptance, exhibition, publication, promotion, or sale.</p>
+
+  <p>3.4. B4T may reject, suspend, or remove Artwork that it reasonably believes is unlawful, fraudulent, materially misrepresented, infringing upon intellectual property rights, unsafe, or inconsistent with its organizational purposes.</p>
+
+  <p>3.5. Each accepted Artwork shall be identified in Schedule A or in a written or electronic submission record accepted by both Parties and incorporated into this Agreement.</p>
+
+  <h2>4. Appointment and Authorization to Sell</h2>
+
+  <p>4.1. The Artist appoints B4T as their limited, exclusive agent for the purpose of marketing, exhibiting, offering, and facilitating the sale of accepted Artwork during the applicable auction period.</p>
+
+  <p>4.2. The Artist authorizes B4T to:</p>
+
+  <ol type="a">
+    <li>Display and promote the Artwork through its website, social media, exhibitions, advertising, and other relevant channels;</li>
+    <li>List the Artwork on its auction platform;</li>
+    <li>Receive and administer bids;</li>
+    <li>Facilitate the collection of payments from successful purchasers through authorized payment processors;</li>
+    <li>Coordinate the delivery or collection of sold Artwork; and</li>
+    <li>Distribute proceeds in accordance with Section 6 of this Agreement.</li>
+  </ol>
+
+  <p>4.3. This authorization does not permit B4T to reproduce the Artwork for commercial merchandise, transfer the Artist's copyright, or otherwise exploit the Artwork beyond the purposes expressly authorized in this Agreement.</p>
+
+  <p>4.4. During the period in which the Artwork is actively listed for auction, the Artist shall not sell, transfer, consign, pledge, or otherwise dispose of the same Artwork to another party without B4T's prior written consent.</p>
+
+  <p>4.5. B4T shall not sell the Artwork below any minimum selling price expressly agreed upon in writing by the Artist and B4T.</p>
+
+  <h2>5. Auction Procedures and Sale</h2>
+
+  <p>5.1. The starting bid and any applicable reserve price shall be established through mutual agreement between B4T and the Artist before the Artwork is listed.</p>
+
+  <p>5.2. B4T may establish reasonable auction procedures, including bidding increments, auction opening and closing dates, payment deadlines, and measures to prevent fraudulent or manipulated bidding.</p>
+
+  <p>5.3. B4T may extend, postpone, suspend, or cancel an auction where reasonably necessary due to technical failures, suspected fraud, operational circumstances, safety concerns, or other legitimate reasons.</p>
+
+  <p>5.4. A successful bid remains subject to verification, any applicable reserve price, receipt of valid payment, and the relevant buyer-facing auction terms.</p>
+
+  <p>5.5. Where a successful bidder fails to complete payment, B4T may cancel the transaction, approach the next eligible bidder at their valid bid price subject to the agreed minimum price, relist the Artwork with the Artist's consent, or return the Artwork to the Artist.</p>
+
+  <p>5.6. B4T makes no representation, warranty, or guarantee regarding the sale of an Artwork, the number of bids received, the final selling price, or the level of publicity generated.</p>
+
+  <p>5.7. Neither the Artist nor any person acting on the Artist's behalf shall submit artificial, deceptive, or coordinated bids intended to manipulate the selling price of the Artwork.</p>
+
+  <h2>6. Distribution of Sale Proceeds</h2>
+
+  <p>6.1. The Parties agree that the confirmed final selling price of each successfully sold Artwork shall be distributed according to the following allocation:</p>
+
+  <ol type="a">
+    <li>Fifty percent (50%) shall be payable to the Artist.</li>
+    <li>Fifty percent (50%) shall be allocated to charitable or eligible community-serving beneficiaries designated by B4T in accordance with its corporate purposes.</li>
+  </ol>
+
+  <p>6.2. For the purposes of this Agreement, the “Final Selling Price” means the confirmed purchase price of the Artwork itself, excluding separately charged sales taxes, shipping charges, customs duties, and other separately disclosed delivery-related charges.</p>
+
+  <p>6.3. Ordinary payment processing fees and B4T's administrative or operating expenses shall not be deducted from the Artist's fifty percent (50%) entitlement or the beneficiary's fifty percent (50%) allocation. Such costs shall be borne separately by B4T unless a different arrangement is expressly agreed upon in writing before the Artwork is listed.</p>
+
+  <p>6.4. B4T shall not impose undisclosed commissions, participation fees, listing fees, or administrative deductions upon the Artist.</p>
+
+  <p>6.5. By entering into this Agreement, the Artist expressly authorizes B4T to allocate fifty percent (50%) of the Final Selling Price to its designated beneficiary and acknowledges that they have no entitlement to that portion of the proceeds, subject to applicable law.</p>
+
+  <p>6.6. B4T shall maintain appropriate financial records documenting the receipt and distribution of sale proceeds.</p>
+
+  <p>6.7. The designated beneficiary shall be identified to the Artist before the auction begins. Any material change to the designated beneficiary shall be communicated to the Artist and shall comply with B4T's corporate purposes, representations made to participating purchasers, and applicable law.</p>
+
+  <p>6.8. Participation does not create an automatic entitlement to an official charitable donation receipt. B4T does not represent that payments made or proceeds allocated under this Agreement qualify for charitable tax deductions or credits.</p>
+
+  <h2>7. Payment to the Artist</h2>
+
+  <p>7.1. Subject to the conditions of this Agreement, B4T shall remit the Artist's portion of the Final Selling Price within thirty (30) calendar days following:</p>
+
+  <ol type="a">
+    <li>Receipt and settlement of the purchaser's full payment;</li>
+    <li>Successful delivery or authorized collection of the Artwork, where applicable; and</li>
+    <li>Receipt of the payment information and documentation reasonably necessary to issue payment to the Artist.</li>
+  </ol>
+
+  <p>7.2. Where there is an unresolved payment dispute, suspected fraudulent transaction, chargeback, delivery dispute, or other legitimate impediment, B4T may temporarily withhold the affected payment until the matter is resolved. B4T shall notify the Artist of the reason for the delay and provide reasonable updates.</p>
+
+  <p>7.3. Payments shall ordinarily be issued in Canadian dollars through electronic funds transfer or another payment method mutually agreed upon by the Parties.</p>
+
+  <p>7.4. Any applicable international transfer fees or currency conversion arrangements shall be disclosed to and agreed upon by the Artist before participation is confirmed.</p>
+
+  <p>7.5. The Artist is responsible for providing accurate and current payment information through a secure payment arrangement.</p>
+
+  <p>7.6. B4T shall provide the Artist with a written or electronic record identifying the Final Selling Price, the Artist's payment, and any separately authorized adjustments.</p>
+
+  <p>7.7. Each Party shall be responsible for its own applicable tax reporting obligations, except where applicable law imposes a collection, withholding, or remittance obligation upon the other Party.</p>
+
+  <h2>8. Refunds, Chargebacks, and Reversed Transactions</h2>
+
+  <p>8.1. A transaction may be cancelled, refunded, or reversed where required by applicable law, payment processor requirements, applicable buyer terms, or a legitimate and documented resolution of a purchaser's complaint.</p>
+
+  <p>8.2. Where a transaction is fully reversed before proceeds have been distributed, neither the Artist nor the designated beneficiary shall be entitled to proceeds from that transaction.</p>
+
+  <p>8.3. Where the Artist has already received payment and the transaction is subsequently validly reversed, the Artist agrees to return the corresponding portion of the payment received, subject to applicable law and the allocation of responsibility for the reversal.</p>
+
+  <p>8.4. Where a reversal results from B4T's material breach, negligence, or unauthorized conduct, B4T shall bear responsibility to the extent that the reversal is attributable to its conduct.</p>
+
+  <p>8.5. B4T shall provide written notice and reasonable supporting information before seeking repayment from the Artist.</p>
+
+  <p>8.6. Any deductions from future Artist payments arising from a reversal shall be made only where the amount is undisputed, finally determined, or otherwise authorized in writing.</p>
+
+  <p>8.7. B4T shall, where reasonably practicable, coordinate the return of the Artwork following a reversed transaction. Responsibility for return costs and any unrecoverable loss shall be determined having regard to the cause of the reversal, this Agreement, and applicable law.</p>
+
+  <h2>9. Ownership and Transfer of Title</h2>
+
+  <p>9.1. Except as expressly provided in this Agreement, legal ownership of the physical Artwork shall remain with the Artist until a completed sale.</p>
+
+  <p>9.2. Submission, listing, transportation, or exhibition of the Artwork does not constitute a transfer of legal ownership to B4T.</p>
+
+  <p>9.3. Ownership of the physical Artwork shall transfer from the Artist to the successful purchaser in accordance with applicable law and the buyer-facing auction terms, following receipt of full payment and authorized delivery or collection.</p>
+
+  <p>9.4. Ownership of the physical Artwork is separate from ownership of the copyright and other intellectual property rights associated with the Artwork.</p>
+
+  <p>9.5. Unless expressly agreed otherwise in writing, the sale of an Artwork does not grant the purchaser any right to reproduce, commercially distribute, license, or otherwise commercially exploit the Artwork.</p>
+
+  <h2>10. Copyright and Promotional Licence</h2>
+
+  <p>10.1. The Artist retains all copyright and other intellectual property rights that they own in the Artwork.</p>
+
+  <p>10.2. The Artist grants B4T a non-exclusive, royalty-free, worldwide, limited licence to photograph, display, reproduce, publish, and communicate images of the Artwork, together with the Artist's approved name, biography, and artist statement, solely for the purposes of:</p>
+
+  <ol type="a">
+    <li>Promoting the Artwork and its associated auction;</li>
+    <li>Advertising B4T exhibitions and related initiatives;</li>
+    <li>Publishing auction results and impact reports;</li>
+    <li>Displaying historical records of B4T's activities; and</li>
+    <li>Promoting B4T's nonprofit mission through materials reasonably connected to the Artist's participation.</li>
+  </ol>
+
+  <p>10.3. The licence permits B4T to authorize its service providers, promotional partners, and exhibition partners to use such materials solely to perform the authorized activities on B4T's behalf.</p>
+
+  <p>10.4. B4T shall make reasonable efforts to credit the Artist in public-facing materials, using the Artist's designated name or pseudonym, where attribution is reasonably practicable.</p>
+
+  <p>10.5. B4T may resize, crop, compress, or format images of the Artwork where reasonably necessary for presentation, provided such adjustments do not materially misrepresent the Artwork or infringe the Artist's moral rights.</p>
+
+  <p>10.6. Nothing in this Agreement constitutes an assignment of copyright or a general waiver of the Artist's moral rights.</p>
+
+  <p>10.7. B4T shall not sell reproductions, create merchandise incorporating the Artwork, authorize unrelated commercial exploitation, or use the Artwork to train artificial intelligence models without the Artist's separate express written permission.</p>
+
+  <p>10.8. Following the conclusion of the auction, B4T may retain previously published materials and use images of the Artwork for reasonable archival, reporting, and historical purposes. Unrelated future promotional use shall require the Artist's further consent.</p>
+
+  <p>10.9. The Artist may request that B4T discontinue prospective promotional use of their Artwork. B4T shall comply within a reasonable period, subject to existing printed materials, legitimate recordkeeping requirements, and completed third-party publications beyond its reasonable control.</p>
+
+  <h2>11. Artist Representations and Warranties</h2>
+
+  <p>11.1. The Artist represents and warrants that, at the time of submission and sale:</p>
+
+  <ol type="a">
+    <li>The Artist is the lawful owner of the Artwork or has obtained sufficient legal authorization from all relevant rights holders to submit and sell it;</li>
+    <li>The Artist has the authority to grant the rights and permissions set out in this Agreement;</li>
+    <li>The Artwork does not knowingly infringe the copyright, trademark, privacy, personality, or other legal rights of any third party;</li>
+    <li>The Artwork is not stolen, counterfeit, unlawfully obtained, or subject to any undisclosed lien, security interest, ownership claim, or restriction;</li>
+    <li>Information provided concerning the Artwork's authorship, originality, condition, dimensions, materials, and provenance is accurate to the best of the Artist's knowledge;</li>
+    <li>Any substantial use of third-party imagery, copyrighted material, collaborative contributions, or generative artificial intelligence has been disclosed to B4T;</li>
+    <li>All permissions and releases necessary for the authorized exhibition, promotion, and sale of the Artwork have been obtained; and</li>
+    <li>The Artwork complies with applicable laws and does not contain undisclosed hazardous materials.</li>
+  </ol>
+
+  <p>11.2. The Artist shall promptly notify B4T upon becoming aware of any ownership dispute, intellectual property claim, material defect, or other circumstance affecting the accuracy of these representations.</p>
+
+  <p>11.3. B4T may suspend or withdraw the Artwork while investigating any credible concern relating to these representations.</p>
+
+  <h2>12. Transportation, Delivery, and Collection</h2>
+
+  <p>12.1. Unless otherwise agreed in writing, the Artist shall retain physical possession of the Artwork until B4T provides instructions for delivery, exhibition, or collection.</p>
+
+  <p>12.2. The Parties shall establish the applicable delivery method, location, deadline, shipping costs, insurance requirements, and responsibility for customs duties before the Artwork is listed.</p>
+
+  <p>12.3. The Artist shall ensure that the Artwork is adequately prepared, packaged, labelled, and available for delivery in accordance with the agreed arrangements.</p>
+
+  <p>12.4. Where the Artist is responsible for shipping the Artwork, the Artist shall provide tracking information or other reasonable proof of dispatch when requested.</p>
+
+  <p>12.5. Where the Artwork is to be delivered to an exhibition or collection location operated by B4T, the Artist shall comply with reasonable delivery and collection instructions communicated in advance.</p>
+
+  <p>12.6. Neither Party shall impose additional shipping or handling expenses upon the other Party without prior agreement, except where such expenses arise from that Party's breach of this Agreement or are otherwise required by law.</p>
+
+  <p>12.7. International participation shall be subject to applicable import and export laws, customs requirements, payment restrictions, and any additional written arrangements necessary to complete the transaction lawfully.</p>
+
+  <h2>13. Care, Custody, Damage, and Insurance</h2>
+
+  <p>13.1. Where B4T accepts physical custody of an Artwork, B4T shall exercise reasonable care in its handling, storage, installation, exhibition, and authorized transportation.</p>
+
+  <p>13.2. The Parties shall document the condition of the Artwork upon transfer of physical custody, including any pre-existing damage or defects where reasonably practicable.</p>
+
+  <p>13.3. Each Party shall be responsible for loss or damage to the extent caused by that Party's negligence, wilful misconduct, or breach of this Agreement.</p>
+
+  <p>13.4. B4T does not represent that submitted Artwork is automatically covered by a comprehensive fine art insurance policy.</p>
+
+  <p>13.5. Any applicable insurance coverage, exclusions, declared value, and additional insurance requirements shall be disclosed and agreed upon before B4T takes physical custody of the Artwork.</p>
+
+  <p>13.6. B4T shall promptly notify the Artist of any material loss, theft, or damage occurring while the Artwork is in its custody.</p>
+
+  <p>13.7. Neither Party shall be responsible for damage attributable solely to pre-existing defects, inherent material deterioration, or inadequate packaging for which the other Party is responsible.</p>
+
+  <p>13.8. Nothing in this Section excludes liability that cannot lawfully be excluded or restricted.</p>
+
+  <h2>14. Withdrawal and Unsold Artwork</h2>
+
+  <p>14.1. The Artist may request withdrawal of an Artwork by providing written notice to B4T before the commencement of active bidding.</p>
+
+  <p>14.2. Once active bidding has commenced, the Artist shall not withdraw or independently dispose of the Artwork without B4T's prior written consent, except where withdrawal is required by law or reasonably necessary due to a material ownership, safety, or legal concern.</p>
+
+  <p>14.3. The Artist shall not withdraw an Artwork after a valid auction sale has been concluded merely because they are dissatisfied with the Final Selling Price, provided the agreed minimum selling price and other material terms have been satisfied.</p>
+
+  <p>14.4. If an Artwork is not sold, ownership shall remain with the Artist. B4T shall not acquire ownership of the Artwork merely because it remains unsold.</p>
+
+  <p>14.5. Where B4T holds physical custody of unsold Artwork, the Parties shall arrange collection or return within thirty (30) calendar days following written notice that the Artwork is available for return.</p>
+
+  <p>14.6. B4T shall not relist unsold Artwork in a subsequent auction without obtaining the Artist's written or electronic consent.</p>
+
+  <p>14.7. Where the Artist fails to collect or arrange the return of Artwork within the agreed period, B4T shall provide reasonable written notice and an opportunity to remedy the failure before pursuing any lawful remedy. B4T shall not automatically claim ownership of or dispose of uncollected Artwork.</p>
+
+  <h2>15. Relationship Between the Parties</h2>
+
+  <p>15.1. The Artist participates as an independent contributor and consignor of Artwork.</p>
+
+  <p>15.2. Nothing in this Agreement creates an employment relationship, partnership, joint venture, franchise, or general agency relationship between the Parties.</p>
+
+  <p>15.3. Neither Party has authority to bind the other Party to obligations beyond those expressly authorized under this Agreement.</p>
+
+  <p>15.4. The Artist's entitlement to sale proceeds does not constitute a salary, hourly wage, employment benefit, or guarantee of compensation.</p>
+
+  <h2>16. Privacy and Confidentiality</h2>
+
+  <p>16.1. B4T may collect and use the Artist's personal information where reasonably necessary to administer submissions, verify eligibility, communicate with the Artist, facilitate transactions, coordinate delivery, comply with legal obligations, and issue payments.</p>
+
+  <p>16.2. B4T may disclose information to payment processors, shipping providers, purchasers, professional advisers, and other relevant service providers only to the extent reasonably necessary for the authorized purposes.</p>
+
+  <p>16.3. B4T shall take reasonable measures to protect the Artist's personal and financial information and comply with applicable privacy legislation.</p>
+
+  <p>16.4. The Artist's private contact details, residential address, banking information, and identity documents shall not be publicly disclosed without consent or lawful authorization.</p>
+
+  <p>16.5. The public display of the Artist's name, biography, and approved artistic materials shall be governed by Section 10.</p>
+
+  <p>16.6. Where the Artist is a minor, B4T shall communicate with the parent or legal guardian as reasonably necessary for consent, payment, delivery, and safeguarding purposes.</p>
+
+  <h2>17. Liability and Indemnification</h2>
+
+  <p>17.1. Each Party shall be responsible for direct, reasonably foreseeable losses caused by its material breach of this Agreement, negligence, wilful misconduct, fraud, or violation of applicable law.</p>
+
+  <p>17.2. The Artist agrees, to the extent permitted by law, to indemnify B4T against reasonable and documented third-party claims, damages, and legal expenses to the extent arising from:</p>
+
+  <ol type="a">
+    <li>A material breach of the Artist's representations and warranties;</li>
+    <li>A substantiated claim that the Artist lacked authority to submit or sell the Artwork;</li>
+    <li>An infringement resulting from materials supplied by the Artist and used by B4T within the scope of the permissions granted; or</li>
+    <li>The Artist's fraudulent or wilfully unlawful conduct.</li>
+  </ol>
+
+  <p>17.3. The Artist shall not be responsible for claims or losses to the extent caused by B4T's negligence, misconduct, unauthorized modification, or use of materials beyond the scope of this Agreement.</p>
+
+  <p>17.4. B4T shall promptly notify the Artist of any claim for which indemnification is sought, take reasonable steps to mitigate losses, and provide the Artist a reasonable opportunity to participate in the resolution of such claim.</p>
+
+  <p>17.5. Neither Party shall be liable for speculative losses, anticipated profits from unsuccessful auctions, or anticipated publicity or exposure, except where liability cannot lawfully be excluded.</p>
+
+  <p>17.6. Nothing in this Section excludes or limits liability for fraud, wilful misconduct, gross negligence, or any other liability that cannot be excluded or limited under applicable law.</p>
+
+  <p>17.7. This Section shall operate subject to applicable laws concerning minors, contractual capacity, and mandatory statutory rights.</p>
+
+  <h2>18. Force Majeure</h2>
+
+  <p>18.1. Neither Party shall be liable for a delay or failure to perform an obligation to the extent that such delay or failure results from circumstances beyond its reasonable control, including natural disasters, serious public emergencies, governmental restrictions, widespread infrastructure failures, or unavoidable transportation disruptions.</p>
+
+  <p>18.2. The affected Party shall provide reasonable notice, take reasonable steps to mitigate the consequences, and resume performance when reasonably practicable.</p>
+
+  <p>18.3. This Section does not extinguish payment obligations relating to completed transactions, obligations to account for funds already received, or obligations to safeguard Artwork already in a Party's custody.</p>
+
+  <p>18.4. Where such circumstances prevent an auction from proceeding, the Parties shall cooperate in arranging rescheduling, cancellation, or the return of affected Artwork.</p>
+
+  <h2>19. Term and Termination</h2>
+
+  <p>19.1. This Agreement shall commence on the Effective Date and continue until the applicable auction has concluded, all associated Artwork has been delivered or returned, and all outstanding obligations have been satisfied, unless terminated earlier in accordance with this Agreement.</p>
+
+  <p>19.2. Either Party may terminate this Agreement upon written notice where the other Party commits a material breach and fails to remedy that breach within ten (10) calendar days of receiving written notice, where the breach is capable of remedy.</p>
+
+  <p>19.3. B4T may immediately suspend participation or terminate the Agreement where reasonably necessary due to suspected fraud, unlawful conduct, serious safety concerns, infringement claims, or materially false representations.</p>
+
+  <p>19.4. Termination shall not extinguish any rights or obligations arising from a completed sale or any payment, refund, return, or delivery obligation accrued before termination.</p>
+
+  <p>19.5. Provisions concerning intellectual property, financial accounting, confidentiality, liability, dispute resolution, and governing law shall survive termination to the extent necessary to give effect to their purposes.</p>
+
+  <h2>20. Governing Law and Dispute Resolution</h2>
+
+  <p>20.1. This Agreement shall be governed by and interpreted in accordance with the laws of the Province of Ontario and the applicable federal laws of Canada.</p>
+
+  <p>20.2. The Parties agree to make reasonable, good-faith efforts to resolve disputes through direct written communication before commencing formal legal proceedings.</p>
+
+  <p>20.3. Where a dispute cannot be resolved informally, the Parties may mutually agree to participate in mediation.</p>
+
+  <p>20.4. Subject to applicable mandatory laws, the courts of competent jurisdiction in Ontario shall have jurisdiction over disputes arising from this Agreement.</p>
+
+  <p>20.5. Nothing in this Section prevents either Party from seeking urgent legal relief, exercising non-waivable statutory rights, or contacting an appropriate regulatory authority.</p>
+
+  <h2>21. Notices</h2>
+
+  <p>21.1. Notices under this Agreement shall be provided in writing through the email addresses designated by the Parties or through another mutually agreed written communication method.</p>
+
+  <p>21.2. Each Party is responsible for notifying the other Party of changes to its designated contact information.</p>
+
+  <p>21.3. Material notices concerning withdrawal, termination, payment disputes, changes to sale terms, or legal claims shall be retained by both Parties as part of their contractual records.</p>
+
+  <h2>22. General Provisions</h2>
+
+  <p><strong>22.1. Entire Agreement.</strong> This Agreement, together with Schedule A and any mutually accepted written addenda, constitutes the entire agreement between the Parties concerning the subject matter herein and supersedes prior discussions or representations relating to that subject matter.</p>
+
+  <p><strong>22.2. Amendments.</strong> No material amendment shall be binding unless accepted by both Parties in writing or through a valid electronic consent process.</p>
+
+  <p><strong>22.3. Severability.</strong> If any provision is determined to be invalid or unenforceable, the remaining provisions shall continue in effect to the extent permitted by law.</p>
+
+  <p><strong>22.4. No Waiver.</strong> Failure by either Party to enforce a provision on one occasion shall not constitute a waiver of that provision or any other contractual right.</p>
+
+  <p><strong>22.5. Assignment.</strong> Neither Party may assign its material rights or obligations under this Agreement without the other Party's written consent, except that B4T may engage service providers to carry out authorized operational functions while remaining responsible for its own contractual obligations.</p>
+
+  <p><strong>22.6. Electronic Execution.</strong> This Agreement may be executed electronically and in counterparts. Where permitted by applicable law, electronic signatures shall have the same effect as handwritten signatures. Each Party shall receive or be provided access to a completed copy of the Agreement.</p>
+
+  <p><strong>22.7. Mandatory Rights.</strong> Nothing in this Agreement shall override a right or obligation that cannot lawfully be waived, excluded, or varied by contract.</p>
+
+  <h2>23. Acknowledgment and Execution</h2>
+
+  <p>By signing below, the Parties acknowledge that they have read and understood this Agreement, have had a reasonable opportunity to ask questions and obtain independent advice, and voluntarily agree to its terms, subject to applicable law.</p>
+
+  <p>The Artist expressly acknowledges the fifty percent (50%) Artist and fifty percent (50%) charitable beneficiary allocation established under Section 6.</p>
+
+  <div class="signature-section">
+    <h3>Artist Execution</h3>
+
+    <div class="signature-row">
+      <div class="signature-field">
+        <span class="signature-label">Full Legal Name</span>
+      </div>
+      <div class="signature-field">
+        <span class="signature-label">Preferred Artist Name</span>
+      </div>
+    </div>
+
+    <div class="signature-row">
+      <div class="signature-field">
+        <span class="signature-label">Signature</span>
+      </div>
+      <div class="signature-field">
+        <span class="signature-label">Date</span>
+      </div>
+    </div>
+
+    <p>Is the Artist below the age of majority in their jurisdiction?</p>
+    <p>☐ Yes &nbsp;&nbsp;&nbsp; ☐ No</p>
+  </div>
+
+  <div class="signature-section">
+    <h3>Bid For Tomorrow Association Execution</h3>
+
+    <div class="signature-row">
+      <div class="signature-field">
+        <span class="signature-label">Authorized Representative</span>
+      </div>
+      <div class="signature-field">
+        <span class="signature-label">Position</span>
+      </div>
+    </div>
+
+    <div class="signature-row">
+      <div class="signature-field">
+        <span class="signature-label">Signature</span>
+      </div>
+      <div class="signature-field">
+        <span class="signature-label">Date</span>
+      </div>
+    </div>
+
+    <p>
+      The undersigned representative confirms that they are authorized to execute
+      this Agreement on behalf of Bid For Tomorrow Association.
+    </p>
+  </div>
+
+  <h2>Parent or Legal Guardian Consent and Undertaking</h2>
+
+  <p><strong>Required where the Artist is below the age of majority in their jurisdiction of residence.</strong></p>
+
+  <p>
+    I, the undersigned, confirm that I am the parent or lawful guardian of the Artist
+    identified in this Agreement and that I have reviewed the Agreement and understand
+    the nature of the Artist's participation in B4T's charitable art auctions.
+  </p>
+
+  <p>
+    I consent to the Artist's participation, the authorized exhibition and promotion
+    of the Artwork, and the sale of the Artwork subject to the agreed terms, including
+    the fifty percent (50%) Artist and fifty percent (50%) charitable beneficiary allocation.
+  </p>
+
+  <p>
+    I confirm that, to the best of my knowledge, the Artist has the necessary ownership
+    rights and permissions to submit the Artwork.
+  </p>
+
+  <p>
+    I agree, in my own personal capacity, to cooperate with B4T in fulfilling the agreed
+    arrangements concerning the Artist's participation, delivery or collection of Artwork,
+    and receipt of payments.
+  </p>
+
+  <p>
+    Where appropriate and lawful, I consent to payments being issued through a payment
+    arrangement approved by me for the benefit of the Artist.
+  </p>
+
+  <p>
+    I understand that this consent does not waive the Artist's mandatory legal rights or
+    automatically make every contractual obligation enforceable against a minor. Any
+    additional authority necessary to authorize the sale of the Artist's property shall
+    be obtained before the sale proceeds.
+  </p>
+
+  <div class="signature-section">
+    <h3>Parent or Legal Guardian Execution</h3>
+
+    <div class="signature-row">
+      <div class="signature-field">
+        <span class="signature-label">Parent or Legal Guardian's Full Name</span>
+      </div>
+      <div class="signature-field">
+        <span class="signature-label">Name of Minor Artist</span>
+      </div>
+    </div>
+
+    <div class="signature-row">
+      <div class="signature-field">
+        <span class="signature-label">Relationship to Artist</span>
+      </div>
+      <div class="signature-field">
+        <span class="signature-label">Email Address</span>
+      </div>
+    </div>
+
+    <div class="signature-row">
+      <div class="signature-field">
+        <span class="signature-label">Signature</span>
+      </div>
+      <div class="signature-field">
+        <span class="signature-label">Date</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="schedule">
+    <h1>Schedule A — Artwork Submission and Consignment Record</h1>
+
+    <p class="schedule-intro">
+      A separate record shall be completed for each accepted Artwork or incorporated
+      electronically from the Artist's approved submission.
+    </p>
+
+    <h2>Artist Information</h2>
+
+    <table class="schedule-table">
+      <tr>
+        <td>Artist's Full Legal Name</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Preferred Artist Name</td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>Email Address</td>
+        <td></td>
+      </tr>
+    </table>
+
+    <h2>Artwork Information</h2>
+
+    <table class="schedule-table">
+      <tr><td>Artwork Title</td><td></td></tr>
+      <tr><td>Medium and Materials</td><td></td></tr>
+      <tr><td>Dimensions and Weight</td><td></td></tr>
+      <tr><td>Year Created</td><td></td></tr>
+      <tr><td>Description</td><td></td></tr>
+      <tr><td>Current Condition and Known Defects</td><td></td></tr>
+      <tr><td>Special Handling Requirements</td><td></td></tr>
+    </table>
+
+    <h2>Auction Information</h2>
+
+    <table class="schedule-table">
+      <tr><td>Auction Name</td><td></td></tr>
+      <tr><td>Designated Beneficiary</td><td></td></tr>
+      <tr><td>Auction Opening Date</td><td></td></tr>
+      <tr><td>Auction Closing Date</td><td></td></tr>
+      <tr><td>Starting Bid (CAD)</td><td></td></tr>
+      <tr><td>Reserve Price, if applicable (CAD)</td><td></td></tr>
+    </table>
+
+    <h2>Financial Allocation</h2>
+
+    <table class="schedule-table">
+      <tr>
+        <td>Artist's Share</td>
+        <td>50% of Final Selling Price</td>
+      </tr>
+      <tr>
+        <td>Charitable Beneficiary's Share</td>
+        <td>50% of Final Selling Price</td>
+      </tr>
+      <tr>
+        <td>Any Separately Agreed Financial Arrangements</td>
+        <td></td>
+      </tr>
+    </table>
+
+    <h2>Delivery and Custody</h2>
+
+    <table class="schedule-table">
+      <tr><td>Artwork Delivery Method</td><td></td></tr>
+      <tr><td>Delivery Deadline</td><td></td></tr>
+      <tr><td>Party Responsible for Shipping Costs</td><td></td></tr>
+      <tr><td>Party Responsible for Return Costs</td><td></td></tr>
+      <tr><td>Declared Artwork Value for Insurance Purposes</td><td></td></tr>
+      <tr><td>Insurance Arrangements, if applicable</td><td></td></tr>
+      <tr><td>Physical Custody Arrangements</td><td></td></tr>
+      <tr><td>Additional Agreed Terms</td><td></td></tr>
+    </table>
+
+    <p>
+      The Parties confirm that this Schedule forms an integral part of the Artist
+      Participation, Consignment and Auction Agreement.
+    </p>
+
+    <div class="signature-section">
+      <h3>Schedule A Confirmation Signatures</h3>
+
+      <div class="signature-row">
+        <div class="signature-field">
+          <span class="signature-label">Artist's Signature</span>
+        </div>
+        <div class="signature-field">
+          <span class="signature-label">Date</span>
+        </div>
+      </div>
+
+      <div class="signature-row">
+        <div class="signature-field">
+          <span class="signature-label">Parent or Guardian's Signature (if applicable)</span>
+        </div>
+        <div class="signature-field">
+          <span class="signature-label">Date</span>
+        </div>
+      </div>
+
+      <div class="signature-row">
+        <div class="signature-field">
+          <span class="signature-label">B4T Authorized Representative's Signature</span>
+        </div>
+        <div class="signature-field">
+          <span class="signature-label">Date</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="end-note">
+    END OF AGREEMENT — v1.1-draft — Not approved for execution or publication
+    without legal review.
+  </p>
+
+  <p class="end-note">
+    For privacy information, see the
+    <a href="/privacy.html">Bid For Tomorrow Privacy Policy</a>.
+  </p>
+
 </main>
 
 <script src="site.js" data-nav-only></script>
+
 </body>
 </html>
+```

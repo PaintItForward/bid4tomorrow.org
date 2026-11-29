@@ -1,70 +1,73 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head> 
+
+<head>
   <link rel="canonical" href="https://bid4tomorrow.org/artwork-detail.html">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GPN4QVF0X0"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-GPN4QVF0X0');
   </script>
-  <meta charset="UTF-8"> 
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Artwork Details | Bid For Tomorrow</title>
   <meta name="description" content="Bid on original student artwork and support charitable causes.">
-  
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <style>
     :root {
-      --sand-gold:          #FAE3B1;
-      --sand-gold-light:    #FCF1D9;
-      --ochre-gold:         #998731;
-      --terracotta:         #CF5527;
-      --crimson:            #7D2027;
-      --crimson-dark:       #5C141A;
-      --mahogany:           #673C34;
-      --mahogany-dark:      #4D2B24;
-      --cream:              #FAE3B1;
-      --cream-alt:          #F5DC9F;
-      --white:              #FCF6EC;
-      --border:             #998731;
-      --border-subtle:      rgba(153, 135, 49, 0.35);
-      --radius-sm:          2px;
-      --radius-md:          4px;
-      --radius-lg:          8px;
-      --shadow-sm:          0 2px 8px rgba(103, 60, 52, 0.06);
-      --shadow-md:          0 8px 24px rgba(103, 60, 52, 0.1);
-      --shadow-lg:          0 20px 48px rgba(103, 60, 52, 0.14);
-      --text-heading:       #4E2922;
-      --text-body:          #59322B;
-      --text-muted:         #83544C;
-      --card-bg:            #FCF6EC;
-      --section-alt:        #F6DEAA;
-      --input-bg:           #FFFFFF;
-      --nav-bg:             rgba(250, 227, 177, 0.96);
+      --sand-gold: #FAE3B1;
+      --sand-gold-light: #FCF1D9;
+      --ochre-gold: #998731;
+      --terracotta: #CF5527;
+      --crimson: #7D2027;
+      --crimson-dark: #5C141A;
+      --mahogany: #673C34;
+      --mahogany-dark: #4D2B24;
+      --cream: #FAE3B1;
+      --cream-alt: #F5DC9F;
+      --white: #FCF6EC;
+      --border: #998731;
+      --border-subtle: rgba(153, 135, 49, 0.35);
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 8px;
+      --shadow-sm: 0 2px 8px rgba(103, 60, 52, 0.06);
+      --shadow-md: 0 8px 24px rgba(103, 60, 52, 0.1);
+      --shadow-lg: 0 20px 48px rgba(103, 60, 52, 0.14);
+      --text-heading: #4E2922;
+      --text-body: #59322B;
+      --text-muted: #83544C;
+      --card-bg: #FCF6EC;
+      --section-alt: #F6DEAA;
+      --input-bg: #FFFFFF;
+      --nav-bg: rgba(250, 227, 177, 0.96);
     }
 
     .dark {
-      --cream:              #180B09;
-      --cream-alt:          #2A1612;
-      --white:              #261310;
-      --border:             #998731;
-      --border-subtle:      rgba(153, 135, 49, 0.45);
-      --text-heading:       #FAE3B1;
-      --text-body:          #F3E3CE;
-      --text-muted:         #D6C2AC;
-      --card-bg:            #2C1713;
-      --section-alt:        #23120F;
-      --input-bg:           #22110E;
-      --nav-bg:             rgba(38, 20, 16, 0.97);
-      --shadow-sm:          0 2px 8px rgba(0, 0, 0, 0.4);
-      --shadow-md:          0 8px 24px rgba(0, 0, 0, 0.6);
-      --shadow-lg:          0 20px 48px rgba(0, 0, 0, 0.7);
+      --cream: #180B09;
+      --cream-alt: #2A1612;
+      --white: #261310;
+      --border: #998731;
+      --border-subtle: rgba(153, 135, 49, 0.45);
+      --text-heading: #FAE3B1;
+      --text-body: #F3E3CE;
+      --text-muted: #D6C2AC;
+      --card-bg: #2C1713;
+      --section-alt: #23120F;
+      --input-bg: #22110E;
+      --nav-bg: rgba(38, 20, 16, 0.97);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.6);
+      --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.7);
     }
 
     * {
@@ -82,7 +85,9 @@
       overflow-x: hidden;
     }
 
-    h1, h2, h3 {
+    h1,
+    h2,
+    h3 {
       font-family: 'Playfair Display', Georgia, serif;
       color: var(--text-heading);
     }
@@ -275,10 +280,11 @@
     }
 
     @media (max-width: 768px) {
-      .nav-toggle { 
-        display: flex; 
+      .nav-toggle {
+        display: flex;
         margin-left: auto;
       }
+
       .nav-links {
         display: none;
         position: absolute;
@@ -292,8 +298,9 @@
         gap: 1rem;
         width: 100%;
       }
-      .nav-links.open { 
-        display: flex; 
+
+      .nav-links.open {
+        display: flex;
       }
     }
 
@@ -348,7 +355,7 @@
       position: absolute;
       bottom: 1rem;
       right: 1rem;
-      background: rgba(62,48,42,.65);
+      background: rgba(62, 48, 42, .65);
       color: white;
       border: none;
       border-radius: 999px;
@@ -396,20 +403,23 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
+
     .save-lot-btn-detail:hover {
       border-color: var(--terracotta);
       color: var(--terracotta);
     }
+
     .save-lot-btn-detail.saved {
       border-color: var(--terracotta);
       color: var(--terracotta);
       background: rgba(207, 85, 39, 0.08);
     }
+
     .save-lot-btn-detail:disabled {
       opacity: 0.6;
       cursor: default;
     }
-        
+
     .meta-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -581,14 +591,37 @@
       animation: fadeIn 0.2s ease-out;
     }
 
+    #consentModal a {
+      color: #B85C38;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    #consentModal a:hover {
+      color: #8F4228;
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
     }
 
     @keyframes scaleUp {
-      from { transform: scale(0.95); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+      from {
+        transform: scale(0.95);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
 
     @media (max-width: 900px) {
@@ -596,9 +629,11 @@
         grid-template-columns: 1fr;
         gap: 2rem;
       }
+
       .detail-container {
         padding: 0 1.5rem 4rem;
       }
+
       .meta-grid {
         grid-template-columns: 1fr;
       }
@@ -606,165 +641,171 @@
   </style>
   <link rel="stylesheet" href="nav.css">
 </head>
+
 <body>
 
-<main>
-  <div class="detail-container">
-    <a href="auction.html" class="back-link">← Back to Auction</a>
-    
-    <div class="detail-grid">
-      <div class="detail-media">
-        <div class="main-image" id="mainImage">
-          <img id="artImage" src="" alt="">
-          <button class="zoom-btn" id="zoomBtn">Zoom</button>
-        </div>
-      </div>
-      
-      <div class="detail-info">
-        <span class="status-badge" id="statusBadge">Loading...</span>
-        <h1 id="artTitle">Loading…</h1>
-        <p class="detail-artist" id="artArtist"></p>
-        <button type="button" class="save-lot-btn-detail" id="saveLotBtn" aria-pressed="false">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none"
-               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
-          </svg>
-          <span id="saveLotBtnLabel">Save to Watchlist</span>
-        </button>
+  <main>
+    <div class="detail-container">
+      <a href="auction.html" class="back-link">← Back to Auction</a>
 
-        <div class="meta-grid">
-          <div class="meta-item"><span class="label">Medium</span><span class="value" id="artMedium"></span></div>
-          <div class="meta-item"><span class="label">Dimensions</span><span class="value" id="artDimensions"></span></div>
-          <div class="meta-item"><span class="label">Grade</span><span class="value" id="artGrade"></span></div>
-          <div class="meta-item"><span class="label">Branch</span><span class="value" id="artBranch"></span></div>
-          <div class="meta-item"><span class="label">Lot Number</span><span class="value" id="artLotNumber"></span></div>
-          <div class="meta-item"><span class="label">Starting Bid</span><span class="value" id="artStartBid"></span></div>
+      <div class="detail-grid">
+        <div class="detail-media">
+          <div class="main-image" id="mainImage">
+            <img id="artImage" src="" alt="">
+            <button class="zoom-btn" id="zoomBtn">Zoom</button>
+          </div>
         </div>
 
-        <div class="statement">
-          <p id="artStatement"></p>
-        </div>
+        <div class="detail-info">
+          <span class="status-badge" id="statusBadge">Loading...</span>
+          <h1 id="artTitle">Loading…</h1>
+          <p class="detail-artist" id="artArtist"></p>
+          <button type="button" class="save-lot-btn-detail" id="saveLotBtn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+            <span id="saveLotBtnLabel">Save to Watchlist</span>
+          </button>
 
-        <div class="bid-panel">
-          <div class="row">
-            <span class="label">Current Highest Bid</span>
-            <span class="bid-current-large" id="currentBid">$—</span>
-          </div>
-          <div class="row">
-            <span class="label">Minimum Next Bid</span>
-            <span id="minBid">$—</span>
-          </div>
-          <div class="row">
-            <span class="label">Total Bids</span>
-            <span id="bidCount">0</span>
-          </div>
-          <div id="bidFormWrap">
-            <div class="bid-form">
-              <label for="bidInput">Your bid:</label>
-              <input type="number" id="bidInput" min="0" step="10">
-              <p class="legal">By placing this bid, you agree that your bid is binding and that you will complete payment if you win.</p>
-              <button class="btn btn-primary" id="placeBidBtn">Place Bid</button>
+          <div class="meta-grid">
+            <div class="meta-item"><span class="label">Medium</span><span class="value" id="artMedium"></span></div>
+            <div class="meta-item"><span class="label">Dimensions</span><span class="value" id="artDimensions"></span>
+            </div>
+            <div class="meta-item"><span class="label">Grade</span><span class="value" id="artGrade"></span></div>
+            <div class="meta-item"><span class="label">Branch</span><span class="value" id="artBranch"></span></div>
+            <div class="meta-item"><span class="label">Lot Number</span><span class="value" id="artLotNumber"></span>
+            </div>
+            <div class="meta-item"><span class="label">Starting Bid</span><span class="value" id="artStartBid"></span>
             </div>
           </div>
-          <div id="closedMsg" style="display:none;">
-            <p style="text-align: center; font-weight: 600; color: var(--text-muted);">Auction Closed</p>
-          </div>
-        </div>
 
-        <h3 style="margin-bottom: 1rem;">Bid History</h3>
-        <ul class="bid-history" id="bidHistory">
-          <li>Loading...</li>
-        </ul>
+          <div class="statement">
+            <p id="artStatement"></p>
+          </div>
+
+          <div class="bid-panel">
+            <div class="row">
+              <span class="label">Current Highest Bid</span>
+              <span class="bid-current-large" id="currentBid">$—</span>
+            </div>
+            <div class="row">
+              <span class="label">Minimum Next Bid</span>
+              <span id="minBid">$—</span>
+            </div>
+            <div class="row">
+              <span class="label">Total Bids</span>
+              <span id="bidCount">0</span>
+            </div>
+            <div id="bidFormWrap">
+              <div class="bid-form">
+                <label for="bidInput">Your bid:</label>
+                <input type="number" id="bidInput" min="0" step="10">
+                <p class="legal">By placing this bid, you agree that your bid is binding and that you will complete
+                  payment if you win.</p>
+                <button class="btn btn-primary" id="placeBidBtn">Place Bid</button>
+              </div>
+            </div>
+            <div id="closedMsg" style="display:none;">
+              <p style="text-align: center; font-weight: 600; color: var(--text-muted);">Auction Closed</p>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom: 1rem;">Bid History</h3>
+          <ul class="bid-history" id="bidHistory">
+            <li>Loading...</li>
+          </ul>
+        </div>
       </div>
     </div>
+  </main>
+
+  <button class="dark-toggle" id="themeToggle" title="Toggle dark mode">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" id="themeIcon" />
+    </svg>
+  </button>
+
+  <div class="toast-banner" id="toastNotification">
+    <div class="toast-body">
+      <div id="toastTitle" style="font-weight:700;"></div>
+      <div id="toastMessage"></div>
+    </div>
   </div>
-</main>
 
-<button class="dark-toggle" id="themeToggle" title="Toggle dark mode">
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" id="themeIcon"/>
-  </svg>
-</button>
+  <script>
+    // Supabase configuration
+    const supabaseUrl = 'https://zezgamocqdkqfaqzompd.supabase.co';
+    const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InplemdhbW9jcWRrcWZhcXpvbXBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3NzA5NzgsImV4cCI6MjEwMzM0Njk3OH0.Wqvn694Nxg1MtF9orvXeCeNTGN2facW-Lxp5T7qzewQ';
+    const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+    const FALL_2026_AUCTION_ID = '101afb93-7d37-4276-8602-026acbda56ed';
+    const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/your_payment_link_here';
+    const CONSENT_DOCUMENT_VERSION = 'v1.1-draft';
 
-<div class="toast-banner" id="toastNotification">
-  <div class="toast-body">
-    <div id="toastTitle" style="font-weight:700;"></div>
-    <div id="toastMessage"></div>
-  </div>
-</div>
+    let currentUser = null;
+    let currentLot = null;
+    let isLotSaved = false;
 
-<script>
-  // Supabase configuration
-  const supabaseUrl = 'https://zezgamocqdkqfaqzompd.supabase.co';
-  const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InplemdhbW9jcWRrcWZhcXpvbXBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3NzA5NzgsImV4cCI6MjEwMzM0Njk3OH0.Wqvn694Nxg1MtF9orvXeCeNTGN2facW-Lxp5T7qzewQ';
-  const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-  const FALL_2026_AUCTION_ID = '101afb93-7d37-4276-8602-026acbda56ed';
-  const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/your_payment_link_here';
-  const CONSENT_DOCUMENT_VERSION = 'v1.0-draft';
-
-  let currentUser = null;
-  let currentLot = null;
-  let isLotSaved = false;
-
-  // =======================================================
-  // THEME MANAGEMENT
-  // =======================================================
-  function getSavedTheme() {
-    return localStorage.getItem('bft-theme') || 
-      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  }
-
-  function applyTheme(theme) {
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-      document.body.classList.add('dark');
-      document.getElementById('themeIcon').innerHTML = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.body.classList.remove('dark');
-      document.getElementById('themeIcon').innerHTML = `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`;
+    // =======================================================
+    // THEME MANAGEMENT
+    // =======================================================
+    function getSavedTheme() {
+      return localStorage.getItem('bft-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     }
-  }
 
-  applyTheme(getSavedTheme());
-  
-  document.getElementById('themeToggle').addEventListener('click', () => {
-    const isDark = document.body.classList.contains('dark');
-    const newTheme = isDark ? 'light' : 'dark';
-    localStorage.setItem('bft-theme', newTheme);
-    applyTheme(newTheme);
-  });
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.body.classList.add('dark');
+        document.getElementById('themeIcon').innerHTML = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>`;
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.body.classList.remove('dark');
+        document.getElementById('themeIcon').innerHTML = `<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>`;
+      }
+    }
+
+    applyTheme(getSavedTheme());
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const isDark = document.body.classList.contains('dark');
+      const newTheme = isDark ? 'light' : 'dark';
+      localStorage.setItem('bft-theme', newTheme);
+      applyTheme(newTheme);
+    });
 
 
-  // =======================================================
-  // TOAST NOTIFICATIONS
-  // =======================================================
-  function showToast(title, msg) {
-    const toast = document.getElementById('toastNotification');
-    document.getElementById('toastTitle').textContent = title;
-    document.getElementById('toastMessage').textContent = msg;
-    toast.style.display = 'flex';
-    setTimeout(() => { toast.style.display = 'none'; }, 5000);
-  }
+    // =======================================================
+    // TOAST NOTIFICATIONS
+    // =======================================================
+    function showToast(title, msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = msg;
+      toast.style.display = 'flex';
+      setTimeout(() => { toast.style.display = 'none'; }, 5000);
+    }
 
-  // =======================================================
-  // AUTHENTICATION
-  // =======================================================
-  async function checkAuth() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
-    currentUser = session?.user || null;
-    updateAuthUI(currentUser);
-  }
+    // =======================================================
+    // AUTHENTICATION
+    // =======================================================
+    async function checkAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      currentUser = session?.user || null;
+      updateAuthUI(currentUser);
+    }
 
-  function updateAuthUI(user) {
-    const authNavItem = document.getElementById('authNavItem');
-    if (!authNavItem) return;
-    
-    if (user) {
-      const initial = user.email ? user.email[0].toUpperCase() : 'U';
-      const displayName = user.user_metadata?.full_name || (user.email ? user.email.split('@')[0] : 'User');
-      
-      authNavItem.innerHTML = `
+    function updateAuthUI(user) {
+      const authNavItem = document.getElementById('authNavItem');
+      if (!authNavItem) return;
+
+      if (user) {
+        const initial = user.email ? user.email[0].toUpperCase() : 'U';
+        const displayName = user.user_metadata?.full_name || (user.email ? user.email.split('@')[0] : 'User');
+
+        authNavItem.innerHTML = `
         <div class="user-menu" id="userMenu">
           <div class="user-avatar">${initial}</div>
           <span>${displayName}</span>
@@ -821,163 +862,179 @@
           </div>
         </div>
       `;
-      
-      setTimeout(() => {
-        const userMenu = document.getElementById('userMenu');
-        const userDropdown = document.getElementById('userDropdown');
-        const signOutBtn = document.getElementById('signOutBtn');
-        
-        if (userMenu && userDropdown) {
-          userMenu.addEventListener('click', (e) => {
-            e.stopPropagation();
-            userDropdown.classList.toggle('show');
-          });
-          
-          document.addEventListener('click', (e) => {
-            if (!userMenu.contains(e.target)) {
-              userDropdown.classList.remove('show');
-            }
-          });
-        }
-        
-        if (signOutBtn) {
-          signOutBtn.addEventListener('click', async () => {
-            const { error } = await supabaseClient.auth.signOut();
-            if (!error) {
-              currentUser = null;
-              updateAuthUI(null);
-              showToast('Signed Out', 'You have been signed out successfully');
-            }
-          });
-        }
-      }, 0);
-    } else {
-      authNavItem.innerHTML = `
+
+        setTimeout(() => {
+          const userMenu = document.getElementById('userMenu');
+          const userDropdown = document.getElementById('userDropdown');
+          const signOutBtn = document.getElementById('signOutBtn');
+
+          if (userMenu && userDropdown) {
+            userMenu.addEventListener('click', (e) => {
+              e.stopPropagation();
+              userDropdown.classList.toggle('show');
+            });
+
+            document.addEventListener('click', (e) => {
+              if (!userMenu.contains(e.target)) {
+                userDropdown.classList.remove('show');
+              }
+            });
+          }
+
+          if (signOutBtn) {
+            signOutBtn.addEventListener('click', async () => {
+              const { error } = await supabaseClient.auth.signOut();
+              if (!error) {
+                currentUser = null;
+                updateAuthUI(null);
+                showToast('Signed Out', 'You have been signed out successfully');
+              }
+            });
+          }
+        }, 0);
+      } else {
+        authNavItem.innerHTML = `
         <a href="login.html?redirect=${encodeURIComponent(window.location.href)}" style="padding: 0.5rem 1rem;">Login</a>
         <a href="signup.html" class="nav-cta">Sign Up</a>
       `;
+      }
     }
-  }
 
-  // =======================================================
-  // FORMATTING
-  // =======================================================
-  function formatPrice(amount) {
-    if (amount === null || amount === undefined || isNaN(amount)) return '$0 CAD';
-    return '$' + amount.toLocaleString() + ' CAD';
-  }
+    // =======================================================
+    // FORMATTING
+    // =======================================================
+    function formatPrice(amount) {
+      if (amount === null || amount === undefined || isNaN(amount)) return '$0 CAD';
+      return '$' + amount.toLocaleString() + ' CAD';
+    }
 
-  // =======================================================
-  // URL PARAMETERS
-  // =======================================================
-  function getLotId() {
-    const params = new URLSearchParams(window.location.search);
-    return params.get('lot_id') || params.get('id');
-  }
+    // =======================================================
+    // URL PARAMETERS
+    // =======================================================
+    function getLotId() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('lot_id') || params.get('id');
+    }
 
-  // =======================================================
-  // DATA FETCHING
-  // =======================================================
-  async function fetchLotDetails(lotId) {
-    try {
-      const { data: lot, error: lotError } = await supabaseClient
-        .from('lots')
-        .select('*')
-        .eq('id', lotId)
-        .single();
-      
-      if (lotError) throw lotError;
-      
-      let artwork = null;
-      if (lot.artwork_id) {
-        const { data: artData } = await supabaseClient
-          .from('artworks')
+    // =======================================================
+    // DATA FETCHING
+    // =======================================================
+    async function fetchLotDetails(lotId) {
+      try {
+        const { data: lot, error: lotError } = await supabaseClient
+          .from('lots')
           .select('*')
-          .eq('id', lot.artwork_id)
+          .eq('id', lotId)
           .single();
-        artwork = artData;
-      }
-      
-      
-      const { data: bids } = await supabaseClient
-        .from('public_lot_bids')
-        .select('*')
-        .eq('lot_id', lotId)
-        .order('amount', { ascending: false });
-      
-      return {
-        ...lot,
-        artwork,
-        
-        bids: bids || []
-      };
-    } catch (error) {
-      console.error('Error fetching lot:', error);
-      return null;
-    }
-  }
 
-  // =======================================================
-  // BIDDER NAMES
-  // =======================================================
-  async function getBidderNames(bidderIds) {
-    const names = {};
-    try {
-      const { data: profilesData } = await supabaseClient
-        .from('profiles')
-        .select('id, full_name')
-        .in('id', bidderIds);
-      
-      if (profilesData) {
-        profilesData.forEach(p => { names[p.id] = p.full_name; });
-      }
-    } catch (e) {
-      console.warn('Profiles not available');
-    }
-    
-    for (const id of bidderIds) {
-      if (!names[id]) {
-        names[id] = 'Bidder ' + (id ? id.substring(0, 4).toUpperCase() : 'Unknown');
+        if (lotError) throw lotError;
+
+        let artwork = null;
+        if (lot.artwork_id) {
+          const { data: artData } = await supabaseClient
+            .from('artworks')
+            .select('*')
+            .eq('id', lot.artwork_id)
+            .single();
+          artwork = artData;
+        }
+
+
+        const { data: bids } = await supabaseClient
+          .from('public_lot_bids')
+          .select('*')
+          .eq('lot_id', lotId)
+          .order('amount', { ascending: false });
+
+        return {
+          ...lot,
+          artwork,
+
+          bids: bids || []
+        };
+      } catch (error) {
+        console.error('Error fetching lot:', error);
+        return null;
       }
     }
-    return names;
-  }
-// =======================================================
-// CONSENT CHECK
-// =======================================================
-async function hasRequiredConsents() {
-  if (!currentUser) return false;
-  try {
-    const required = ['bidder_terms', 'privacy_notice', 'binding_bids'];
-    const { data, error } = await supabaseClient
-      .from('consents')
-      .select('consent_type')
-      .eq('user_id', currentUser.id)
-      .eq('document_version', CONSENT_DOCUMENT_VERSION)
-      .eq('granted', true)
-      .in('consent_type', required);
 
-    if (error) {
-      console.warn('Consent check failed:', error.message);
-      return false;
+    // =======================================================
+    // BIDDER NAMES
+    // =======================================================
+    async function getBidderNames(bidderIds) {
+      const names = {};
+      try {
+        const { data: profilesData } = await supabaseClient
+          .from('profiles')
+          .select('id, full_name')
+          .in('id', bidderIds);
+
+        if (profilesData) {
+          profilesData.forEach(p => { names[p.id] = p.full_name; });
+        }
+      } catch (e) {
+        console.warn('Profiles not available');
+      }
+
+      for (const id of bidderIds) {
+        if (!names[id]) {
+          names[id] = 'Bidder ' + (id ? id.substring(0, 4).toUpperCase() : 'Unknown');
+        }
+      }
+      return names;
     }
-    const granted = new Set((data || []).map(r => r.consent_type));
-    return required.every(t => granted.has(t));
-  } catch (e) {
-    console.warn('Consent check error:', e);
-    return false;
-  }
-}
-// =======================================================
-// CONSENT MODAL (fallback for users without stored consents)
-// =======================================================
-function showConsentModal(minBid) {
-  const existing = document.getElementById('consentModal');
-  if (existing) existing.remove();
+    // =======================================================
+    // CONSENT CHECK
+    // =======================================================
 
-  const overlay = document.createElement('div');
-  overlay.id = 'consentModal';
-  overlay.style.cssText = `
+    async function hasRequiredConsents() {
+      if (!currentUser) return false;
+
+      try {
+        const required = [
+          'bidder_terms',
+          'payment_policy',
+          'privacy_notice',
+          'binding_bids'
+        ];
+
+        const { data, error } = await supabaseClient
+          .from('consents')
+          .select('consent_type')
+          .eq('user_id', currentUser.id)
+          .eq('document_version', CONSENT_DOCUMENT_VERSION)
+          .eq('granted', true)
+          .in('consent_type', required);
+
+        if (error) {
+          console.error('Consent check failed:', error);
+          return false;
+        }
+
+        const granted = new Set(
+          (data || []).map(row => row.consent_type)
+        );
+
+        return required.every(type => granted.has(type));
+
+      } catch (error) {
+        console.error('Consent check error:', error);
+        return false;
+      }
+    }
+
+    // =======================================================
+    // CONSENT MODAL (fallback for users without stored consents)
+    // =======================================================
+
+    function showConsentModal(minBid) {
+      const existing = document.getElementById('consentModal');
+      if (existing) existing.remove();
+
+      const overlay = document.createElement('div');
+      overlay.id = 'consentModal';
+
+      overlay.style.cssText = `
     position: fixed;
     inset: 0;
     background: rgba(24, 11, 9, 0.8);
@@ -986,124 +1043,208 @@ function showConsentModal(minBid) {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
-    animation: fadeIn 0.2s ease-out;
+    padding: 1rem;
   `;
 
-  overlay.innerHTML = `
+      overlay.innerHTML = `
     <div style="
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 2rem;
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
-      box-shadow: var(--shadow-lg);
       max-height: 85vh;
       overflow-y: auto;
     ">
-      <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text-heading);">Before you bid</h3>
-      <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
-        Please review and accept the following before placing your bid.
+
+      <h3 style="
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--text-heading);
+      ">Before You Bid</h3>
+
+      <p style="color: var(--text-muted); margin-bottom: 1.25rem;">
+        Please review and accept the following documents before placing a bid.
       </p>
 
-      <div style="background: var(--section-alt); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem;">
-        <div style="font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 0.6rem;">Required</div>
-        <label style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--text-body); margin-bottom:0.75rem; cursor:pointer;">
-          <input type="checkbox" id="cmAgreeTerms" style="margin-top:0.25rem; accent-color: var(--crimson);">
-          <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener" style="color: var(--crimson); font-weight:600;">Bidder Terms &amp; Conditions</a>.</span>
+      <div style="
+        background: var(--section-alt);
+        padding: 1rem;
+        border-radius: var(--radius-sm);
+      ">
+
+        <label style="display:flex; gap:0.65rem; margin-bottom:1rem;">
+          <input type="checkbox" id="cmAgreeTerms">
+          <span>
+            I agree to the
+            <a href="terms.html" target="_blank" rel="noopener">Bidder Terms &amp; Conditions</a>.
+          </span>
         </label>
-        <label style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--text-body); margin-bottom:0.75rem; cursor:pointer;">
-          <input type="checkbox" id="cmAckPrivacy" style="margin-top:0.25rem; accent-color: var(--crimson);">
-          <span>I have read and acknowledge the <a href="/privacy.html" target="_blank" rel="noopener" style="color: var(--crimson); font-weight:600;">Privacy Notice</a>.</span>
+
+        <label style="display:flex; gap:0.65rem; margin-bottom:1rem;">
+          <input type="checkbox" id="cmAgreePayment">
+          <span>
+            I agree to the
+            <a href="payment-policy.html" target="_blank" rel="noopener">Payment &amp; Refund Policy</a>.
+          </span>
         </label>
-        <label style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--text-body); cursor:pointer;">
-          <input type="checkbox" id="cmAckBinding" style="margin-top:0.25rem; accent-color: var(--crimson);">
-          <span>I understand a bid is a binding commitment to purchase if I win.</span>
+
+        <label style="display:flex; gap:0.65rem; margin-bottom:1rem;">
+          <input type="checkbox" id="cmAckPrivacy">
+          <span>
+            I acknowledge the
+            <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.
+          </span>
+        </label>
+
+        <label style="display:flex; gap:0.65rem;">
+          <input type="checkbox" id="cmAckBinding">
+          <span>
+            I understand that a bid is a binding commitment to purchase the artwork if I win.
+          </span>
+        </label>
+
+      </div>
+
+      <div style="margin-top:1rem;">
+        <label style="display:flex; gap:0.65rem;">
+          <input type="checkbox" id="cmMarketing">
+          <span>Optional: Send me auction updates and newsletters.</span>
         </label>
       </div>
 
-      <div style="background: var(--section-alt); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem;">
-        <div style="font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 0.6rem;">Optional</div>
-        <label style="display:flex; align-items:flex-start; gap:0.6rem; font-size:0.9rem; color:var(--text-body); cursor:pointer;">
-          <input type="checkbox" id="cmMarketing" style="margin-top:0.25rem; accent-color: var(--crimson);">
-          <span>Yes, send me occasional auction updates and newsletters.</span>
-        </label>
-      </div>
+      <p id="cmError" style="
+        display:none;
+        color:#d32f2f;
+        font-size:0.85rem;
+        margin-top:1rem;
+      "></p>
 
-      <p id="cmError" style="display:none; color:#d32f2f; font-size:0.85rem; margin-bottom:1rem;">
-        Please accept all required items to continue.
-      </p>
+      <div style="display:flex; gap:0.75rem; margin-top:1.5rem;">
 
-      <div style="display: flex; gap: 0.75rem;">
-        <button id="cmDeclineBtn" style="flex: 1; padding: 0.7rem; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent; color: var(--text-body); font-weight: 600; cursor: pointer;">Cancel</button>
-        <button id="cmAcceptBtn" style="flex: 1; padding: 0.7rem; border: none; border-radius: var(--radius-sm); background: var(--crimson); color: var(--white); font-weight: 600; cursor: pointer;">Accept &amp; Continue</button>
+        <button id="cmDeclineBtn" style="
+          flex:1;
+          padding:0.8rem;
+          border:1px solid var(--border);
+          background:transparent;
+          color:var(--text-body);
+          cursor:pointer;
+        ">Cancel</button>
+
+        <button id="cmAcceptBtn" style="
+          flex:1;
+          padding:0.8rem;
+          border:none;
+          background:var(--crimson);
+          color:white;
+          cursor:pointer;
+        ">Accept &amp; Continue</button>
+
       </div>
     </div>
   `;
 
-  document.body.appendChild(overlay);
+      document.body.appendChild(overlay);
 
-  const cleanup = () => overlay.remove();
+      const cleanup = () => overlay.remove();
 
-  document.getElementById('cmDeclineBtn').addEventListener('click', () => {
-    cleanup();
-    showToast('Bid Cancelled', 'You must accept the terms to place a bid');
-  });
+      document.getElementById('cmDeclineBtn').addEventListener('click', cleanup);
 
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) cleanup();
-  });
+      overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) cleanup();
+      });
 
-  document.getElementById('cmAcceptBtn').addEventListener('click', async () => {
-    const agreeTerms = document.getElementById('cmAgreeTerms').checked;
-    const ackPrivacy = document.getElementById('cmAckPrivacy').checked;
-    const ackBinding = document.getElementById('cmAckBinding').checked;
-    const marketing  = document.getElementById('cmMarketing').checked;
-    const errEl = document.getElementById('cmError');
+      document.getElementById('cmAcceptBtn').addEventListener('click', async () => {
+        const agreeTerms = document.getElementById('cmAgreeTerms').checked;
+        const agreePayment = document.getElementById('cmAgreePayment').checked;
+        const ackPrivacy = document.getElementById('cmAckPrivacy').checked;
+        const ackBinding = document.getElementById('cmAckBinding').checked;
+        const marketing = document.getElementById('cmMarketing').checked;
 
-    if (!agreeTerms || !ackPrivacy || !ackBinding) {
-      errEl.style.display = 'block';
-      return;
+        const errorEl = document.getElementById('cmError');
+        const btn = document.getElementById('cmAcceptBtn');
+
+        if (!agreeTerms || !agreePayment || !ackPrivacy || !ackBinding) {
+          errorEl.textContent = 'Please accept all four required items.';
+          errorEl.style.display = 'block';
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Saving...';
+        errorEl.style.display = 'none';
+
+        const rows = [
+          {
+            user_id: currentUser.id,
+            consent_type: 'bidder_terms',
+            document_version: CONSENT_DOCUMENT_VERSION,
+            granted: true,
+            source: 'artwork_detail'
+          },
+          {
+            user_id: currentUser.id,
+            consent_type: 'payment_policy',
+            document_version: CONSENT_DOCUMENT_VERSION,
+            granted: true,
+            source: 'artwork_detail'
+          },
+          {
+            user_id: currentUser.id,
+            consent_type: 'privacy_notice',
+            document_version: CONSENT_DOCUMENT_VERSION,
+            granted: true,
+            source: 'artwork_detail'
+          },
+          {
+            user_id: currentUser.id,
+            consent_type: 'binding_bids',
+            document_version: CONSENT_DOCUMENT_VERSION,
+            granted: true,
+            source: 'artwork_detail'
+          },
+          {
+            user_id: currentUser.id,
+            consent_type: 'marketing',
+            document_version: CONSENT_DOCUMENT_VERSION,
+            granted: marketing,
+            source: 'artwork_detail'
+          }
+        ];
+
+        const { error } = await supabaseClient
+          .from('consents')
+          .insert(rows);
+
+        if (error) {
+          console.error('Consent save failed:', error);
+
+          btn.disabled = false;
+          btn.textContent = 'Accept & Continue';
+
+          errorEl.textContent = 'Could not save your acceptance. Please try again.';
+          errorEl.style.display = 'block';
+          return;
+        }
+
+        cleanup();
+        showBidModal(minBid);
+      });
     }
-    errEl.style.display = 'none';
 
-    const btn = document.getElementById('cmAcceptBtn');
-    btn.disabled = true;
-    btn.textContent = 'Saving...';
 
-    const rows = [];
-    if (agreeTerms) rows.push({ user_id: currentUser.id, consent_type: 'bidder_terms',   document_version: CONSENT_DOCUMENT_VERSION, granted: true,  source: 'artwork_detail' });
-    if (ackPrivacy) rows.push({ user_id: currentUser.id, consent_type: 'privacy_notice', document_version: CONSENT_DOCUMENT_VERSION, granted: true,  source: 'artwork_detail' });
-    if (ackBinding) rows.push({ user_id: currentUser.id, consent_type: 'binding_bids',   document_version: CONSENT_DOCUMENT_VERSION, granted: true,  source: 'artwork_detail' });
-    rows.push({ user_id: currentUser.id, consent_type: 'marketing', document_version: CONSENT_DOCUMENT_VERSION, granted: marketing, source: 'artwork_detail' });
+    // =======================================================
+    // BID MODAL
+    // =======================================================
+    function showBidModal(minBid) {
+      const existingModal = document.getElementById('customBidModal');
+      if (existingModal) existingModal.remove();
 
-    const { error } = await supabaseClient.from('consents').insert(rows);
-
-    if (error) {
-      console.warn('Consent insert failed:', error.message);
-      btn.disabled = false;
-      btn.textContent = 'Accept & Continue';
-      errEl.textContent = 'Could not save consent. Please try again.';
-      errEl.style.display = 'block';
-      return;
-    }
-
-    cleanup();
-    showBidModal(minBid);
-  });
-}
-
-  // =======================================================
-  // BID MODAL
-  // =======================================================
-  function showBidModal(minBid) {
-    const existingModal = document.getElementById('customBidModal');
-    if (existingModal) existingModal.remove();
-    
-    const overlay = document.createElement('div');
-    overlay.id = 'customBidModal';
-    overlay.style.cssText = `
+      const overlay = document.createElement('div');
+      overlay.id = 'customBidModal';
+      overlay.style.cssText = `
       position: fixed;
       inset: 0;
       background: rgba(24, 11, 9, 0.7);
@@ -1115,8 +1256,8 @@ function showConsentModal(minBid) {
       padding: 1.5rem;
       animation: fadeIn 0.2s ease-out;
     `;
-    
-    overlay.innerHTML = `
+
+      overlay.innerHTML = `
       <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 2rem; max-width: 420px; width: 100%; box-shadow: var(--shadow-lg); animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
         <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.25rem; color: var(--text-heading);">Place Your Bid</h3>
         <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">Minimum bid: <strong style="color: var(--text-heading);">${formatPrice(minBid)}</strong></p>
@@ -1131,37 +1272,37 @@ function showConsentModal(minBid) {
         </div>
       </div>
     `;
-    
-    document.body.appendChild(overlay);
-    
-    const input = document.getElementById('bidAmountInput');
-    input.focus();
-    input.select();
-    
-    document.getElementById('cancelBidBtn').addEventListener('click', () => overlay.remove());
-    
-    document.getElementById('reviewBidBtn').addEventListener('click', () => {
-      const amount = parseFloat(input.value);
-      if (!isNaN(amount) && amount >= minBid) {
-        showBidConfirmation(amount, overlay);
-      } else {
-        showToast('Invalid Bid', `Bid must be at least ${formatPrice(minBid)}`);
-      }
-    });
-    
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) overlay.remove();
-    });
-  }
 
-  // =======================================================
-  // BID CONFIRMATION
-  // =======================================================
-  function showBidConfirmation(amount, previousOverlay) {
-    if (previousOverlay) previousOverlay.remove();
-    
-    const overlay = document.createElement('div');
-    overlay.style.cssText = `
+      document.body.appendChild(overlay);
+
+      const input = document.getElementById('bidAmountInput');
+      input.focus();
+      input.select();
+
+      document.getElementById('cancelBidBtn').addEventListener('click', () => overlay.remove());
+
+      document.getElementById('reviewBidBtn').addEventListener('click', () => {
+        const amount = parseFloat(input.value);
+        if (!isNaN(amount) && amount >= minBid) {
+          showBidConfirmation(amount, overlay);
+        } else {
+          showToast('Invalid Bid', `Bid must be at least ${formatPrice(minBid)}`);
+        }
+      });
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.remove();
+      });
+    }
+
+    // =======================================================
+    // BID CONFIRMATION
+    // =======================================================
+    function showBidConfirmation(amount, previousOverlay) {
+      if (previousOverlay) previousOverlay.remove();
+
+      const overlay = document.createElement('div');
+      overlay.style.cssText = `
       position: fixed;
       inset: 0;
       background: rgba(24, 11, 9, 0.7);
@@ -1173,8 +1314,8 @@ function showConsentModal(minBid) {
       padding: 1.5rem;
       animation: fadeIn 0.2s ease-out;
     `;
-    
-    overlay.innerHTML = `
+
+      overlay.innerHTML = `
       <div style="background: var(--card-bg); border: 2px solid var(--crimson); border-radius: var(--radius-md); padding: 2rem; max-width: 420px; width: 100%; box-shadow: var(--shadow-lg); animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);">
         <h3 style="font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--text-heading);">Confirm Your Bid</h3>
         <div style="background: var(--section-alt); border-radius: var(--radius-sm); padding: 1rem; margin-bottom: 1.25rem;">
@@ -1188,269 +1329,271 @@ function showConsentModal(minBid) {
         </div>
       </div>
     `;
-    
-    document.body.appendChild(overlay);
-    
-    document.getElementById('backToBidBtn').addEventListener('click', () => {
-      overlay.remove();
-      const highestBid = currentLot.bids[0];
-      const minBid = highestBid?.amount 
-        ? highestBid.amount + (currentLot.bid_increment || 10)
-        : currentLot.starting_bid;
-      showBidModal(minBid);
-    });
-    
-    document.getElementById('confirmFinalBidBtn').addEventListener('click', () => {
-      overlay.remove();
-      placeBid(amount);
-    });
-    
-    overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) overlay.remove();
-    });
-  }
 
-  // =======================================================
-  // PLACE BID
-  // =======================================================
-  async function placeBid(amount) {
-    if (!currentUser) {
-      showToast('Login Required', 'Please login to place a bid');
-      window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
-      return;
-    }
-    
-    const highestBid = currentLot.bids[0];
-    const minRequired = highestBid?.amount 
-      ? highestBid.amount + (currentLot.bid_increment || 10)
-      : currentLot.starting_bid;
-    
-    if (amount < minRequired) {
-      showToast('Bid Too Low', `Minimum bid is ${formatPrice(minRequired)}`);
-      return;
-    }
-    
-  const { data, error } = await supabaseClient
-  .rpc('place_bid', {
-    p_lot_id: currentLot.id,
-    p_amount: amount
-  });
-    
-    if (error) {
-      showToast('Error', error.message);
-      return;
-    }
-    
-    showToast('Success', 'Bid placed successfully!');
-    await init();
-  }
-  // =======================================================
-  // WATCHLIST BUTTON
-  // =======================================================
-  function updateSaveButtonUI() {
-    const btn = document.getElementById('saveLotBtn');
-    const label = document.getElementById('saveLotBtnLabel');
-    if (!btn || !label) return;
-    const svg = btn.querySelector('svg');
-    if (isLotSaved) {
-      btn.classList.add('saved');
-      btn.setAttribute('aria-pressed', 'true');
-      svg.setAttribute('fill', 'currentColor');
-      label.textContent = 'Saved to Watchlist';
-    } else {
-      btn.classList.remove('saved');
-      btn.setAttribute('aria-pressed', 'false');
-      svg.setAttribute('fill', 'none');
-      label.textContent = 'Save to Watchlist';
-    }
-  }
+      document.body.appendChild(overlay);
 
-  function wireSaveButton() {
-    const btn = document.getElementById('saveLotBtn');
-    if (!btn || btn.dataset.saveWired === 'true') return;
-    btn.dataset.saveWired = 'true';
+      document.getElementById('backToBidBtn').addEventListener('click', () => {
+        overlay.remove();
+        const highestBid = currentLot.bids[0];
+        const minBid = highestBid?.amount
+          ? highestBid.amount + (currentLot.bid_increment || 10)
+          : currentLot.starting_bid;
+        showBidModal(minBid);
+      });
 
-    btn.addEventListener('click', async () => {
+      document.getElementById('confirmFinalBidBtn').addEventListener('click', () => {
+        overlay.remove();
+        placeBid(amount);
+      });
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.remove();
+      });
+    }
+
+    // =======================================================
+    // PLACE BID
+    // =======================================================
+    async function placeBid(amount) {
       if (!currentUser) {
+        showToast('Login Required', 'Please login to place a bid');
         window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
         return;
       }
 
-      btn.disabled = true;
+      const highestBid = currentLot.bids[0];
+      const minRequired = highestBid?.amount
+        ? highestBid.amount + (currentLot.bid_increment || 10)
+        : currentLot.starting_bid;
 
+      if (amount < minRequired) {
+        showToast('Bid Too Low', `Minimum bid is ${formatPrice(minRequired)}`);
+        return;
+      }
+
+      const { data, error } = await supabaseClient
+        .rpc('place_bid', {
+          p_lot_id: currentLot.id,
+          p_amount: amount
+        });
+
+      if (error) {
+        showToast('Error', error.message);
+        return;
+      }
+
+      showToast('Success', 'Bid placed successfully!');
+      await init();
+    }
+    // =======================================================
+    // WATCHLIST BUTTON
+    // =======================================================
+    function updateSaveButtonUI() {
+      const btn = document.getElementById('saveLotBtn');
+      const label = document.getElementById('saveLotBtnLabel');
+      if (!btn || !label) return;
+      const svg = btn.querySelector('svg');
       if (isLotSaved) {
-        const { error } = await supabaseClient
-          .from('watchlist')
-          .delete()
-          .eq('user_id', currentUser.id)
-          .eq('lot_id', currentLot.id);
-
-        if (error) {
-          showToast('Error', 'Could not remove from watchlist');
-        } else {
-          isLotSaved = false;
-          updateSaveButtonUI();
-          showToast('Removed', 'Lot removed from your watchlist');
-        }
+        btn.classList.add('saved');
+        btn.setAttribute('aria-pressed', 'true');
+        svg.setAttribute('fill', 'currentColor');
+        label.textContent = 'Saved to Watchlist';
       } else {
-        const { error } = await supabaseClient
-          .from('watchlist')
-          .insert({ user_id: currentUser.id, lot_id: currentLot.id });
+        btn.classList.remove('saved');
+        btn.setAttribute('aria-pressed', 'false');
+        svg.setAttribute('fill', 'none');
+        label.textContent = 'Save to Watchlist';
+      }
+    }
 
-        if (error) {
-          if (error.code === '23505') {
-            isLotSaved = true;
-            updateSaveButtonUI();
+    function wireSaveButton() {
+      const btn = document.getElementById('saveLotBtn');
+      if (!btn || btn.dataset.saveWired === 'true') return;
+      btn.dataset.saveWired = 'true';
+
+      btn.addEventListener('click', async () => {
+        if (!currentUser) {
+          window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+          return;
+        }
+
+        btn.disabled = true;
+
+        if (isLotSaved) {
+          const { error } = await supabaseClient
+            .from('watchlist')
+            .delete()
+            .eq('user_id', currentUser.id)
+            .eq('lot_id', currentLot.id);
+
+          if (error) {
+            showToast('Error', 'Could not remove from watchlist');
           } else {
-            showToast('Error', 'Could not save to watchlist');
+            isLotSaved = false;
+            updateSaveButtonUI();
+            showToast('Removed', 'Lot removed from your watchlist');
           }
         } else {
+          const { error } = await supabaseClient
+            .from('watchlist')
+            .insert({ user_id: currentUser.id, lot_id: currentLot.id });
+
+          if (error) {
+            if (error.code === '23505') {
+              isLotSaved = true;
+              updateSaveButtonUI();
+            } else {
+              showToast('Error', 'Could not save to watchlist');
+            }
+          } else {
+            isLotSaved = true;
+            updateSaveButtonUI();
+            showToast('Saved', 'Lot added to your watchlist');
+          }
+        }
+
+        btn.disabled = false;
+      });
+    }
+    // =======================================================
+    // INITIALIZATION
+    // =======================================================
+    async function init() {
+      await checkAuth();
+
+      const lotId = getLotId();
+      if (!lotId) {
+        document.querySelector('.detail-container').innerHTML = '<p style="text-align:center;margin-top:3rem;">No lot specified. <a href="auction.html" style="text-decoration: underline;">Go to auction</a></p>';
+        return;
+      }
+
+      currentLot = await fetchLotDetails(lotId);
+      console.log('CURRENT LOT:', currentLot);
+      console.log('LOT STATUS:', currentLot.status);
+      if (!currentLot) {
+        document.querySelector('.detail-container').innerHTML = '<p style="text-align:center;margin-top:3rem;">Lot not found. <a href="auction.html" style="text-decoration: underline;">Go to auction</a></p>';
+        return;
+      }
+
+      if (currentUser) {
+        const { data: wlRows, error: wlErr } = await supabaseClient
+          .from('watchlist')
+          .select('lot_id')
+          .eq('user_id', currentUser.id)
+          .eq('lot_id', currentLot.id);
+        if (!wlErr && wlRows && wlRows.length > 0) {
           isLotSaved = true;
-          updateSaveButtonUI();
-          showToast('Saved', 'Lot added to your watchlist');
         }
       }
+      updateSaveButtonUI();
 
-      btn.disabled = false;
-    });
-  }
-  // =======================================================
-  // INITIALIZATION
-  // =======================================================
-  async function init() {
-    await checkAuth();
-    
-    const lotId = getLotId();
-    if (!lotId) {
-      document.querySelector('.detail-container').innerHTML = '<p style="text-align:center;margin-top:3rem;">No lot specified. <a href="auction.html" style="text-decoration: underline;">Go to auction</a></p>';
-      return;
-    }
-    
-    currentLot = await fetchLotDetails(lotId);
-    if (!currentLot) {
-      document.querySelector('.detail-container').innerHTML = '<p style="text-align:center;margin-top:3rem;">Lot not found. <a href="auction.html" style="text-decoration: underline;">Go to auction</a></p>';
-      return;
-    }
+      // Populate page
+      document.getElementById('artImage').src = currentLot.artwork?.image_url || '';
+      document.getElementById('artImage').alt = currentLot.artwork?.title || 'Artwork';
+      document.getElementById('artTitle').textContent = currentLot.artwork?.title || 'Untitled';
+      document.getElementById('artArtist').textContent = `By ${currentLot.artwork?.artist_name || 'Unknown Artist'}`;
+      document.getElementById('artMedium').textContent = currentLot.artwork?.medium || 'N/A';
+      document.getElementById('artDimensions').textContent = currentLot.artwork?.dimensions || 'N/A';
+      document.getElementById('artGrade').textContent = currentLot.artist?.grade || 'N/A';
+      document.getElementById('artBranch').textContent = currentLot.artist?.branch || 'N/A';
+      document.getElementById('artLotNumber').textContent = currentLot.lot_number || 'N/A';
+      document.getElementById('artStartBid').textContent = formatPrice(currentLot.starting_bid);
+      document.getElementById('artStatement').textContent = currentLot.artwork?.description || 'No description available.';
 
-    if (currentUser) {
-      const { data: wlRows, error: wlErr } = await supabaseClient
-        .from('watchlist')
-        .select('lot_id')
-        .eq('user_id', currentUser.id)
-        .eq('lot_id', currentLot.id);
-      if (!wlErr && wlRows && wlRows.length > 0) {
-        isLotSaved = true;
+      const highestBid = currentLot.bids[0];
+      const currentBidAmount = highestBid?.amount || currentLot.starting_bid;
+      const minBidAmount = highestBid?.amount
+        ? highestBid.amount + (currentLot.bid_increment || 10)
+        : currentLot.starting_bid;
+
+      document.getElementById('currentBid').textContent = formatPrice(currentBidAmount);
+      document.getElementById('minBid').textContent = formatPrice(minBidAmount);
+      document.getElementById('bidCount').textContent = currentLot.bids.length;
+      document.getElementById('bidInput').min = minBidAmount;
+      document.getElementById('bidInput').value = minBidAmount;
+
+      // Status
+      if (currentLot.status === 'open') {
+        document.getElementById('statusBadge').textContent = 'Live Auction';
+        document.getElementById('statusBadge').style.background = 'var(--terracotta)';
+        document.getElementById('bidFormWrap').style.display = 'block';
+        document.getElementById('closedMsg').style.display = 'none';
+      } else if (currentLot.status === 'closed' || currentLot.status === 'sold') {
+        document.getElementById('statusBadge').textContent = 'Auction Closed';
+        document.getElementById('statusBadge').style.background = 'var(--text-muted)';
+        document.getElementById('bidFormWrap').style.display = 'none';
+        document.getElementById('closedMsg').style.display = 'block';
+      } else {
+        document.getElementById('statusBadge').textContent = 'Preview';
+        document.getElementById('statusBadge').style.background = 'var(--text-muted)';
+        document.getElementById('bidFormWrap').style.display = 'none';
+        document.getElementById('closedMsg').style.display = 'block';
+        document.getElementById('closedMsg').innerHTML = '<p style="text-align: center; font-weight: 600; color: var(--text-muted);">Bidding opens soon</p>';
       }
-    }
-    updateSaveButtonUI();
-    
-    // Populate page
-    document.getElementById('artImage').src = currentLot.artwork?.image_url || '';
-    document.getElementById('artImage').alt = currentLot.artwork?.title || 'Artwork';
-    document.getElementById('artTitle').textContent = currentLot.artwork?.title || 'Untitled';
-    document.getElementById('artArtist').textContent = `By ${currentLot.artwork?.artist_name || 'Unknown Artist'}`;
-    document.getElementById('artMedium').textContent = currentLot.artwork?.medium || 'N/A';
-    document.getElementById('artDimensions').textContent = currentLot.artwork?.dimensions || 'N/A';
-    document.getElementById('artGrade').textContent = currentLot.artist?.grade || 'N/A';
-    document.getElementById('artBranch').textContent = currentLot.artist?.branch || 'N/A';
-    document.getElementById('artLotNumber').textContent = currentLot.lot_number || 'N/A';
-    document.getElementById('artStartBid').textContent = formatPrice(currentLot.starting_bid);
-    document.getElementById('artStatement').textContent = currentLot.artwork?.description || 'No description available.';
-    
-    const highestBid = currentLot.bids[0];
-    const currentBidAmount = highestBid?.amount || currentLot.starting_bid;
-    const minBidAmount = highestBid?.amount 
-      ? highestBid.amount + (currentLot.bid_increment || 10)
-      : currentLot.starting_bid;
-    
-    document.getElementById('currentBid').textContent = formatPrice(currentBidAmount);
-    document.getElementById('minBid').textContent = formatPrice(minBidAmount);
-    document.getElementById('bidCount').textContent = currentLot.bids.length;
-    document.getElementById('bidInput').min = minBidAmount;
-    document.getElementById('bidInput').value = minBidAmount;
-    
-    // Status
-    if (currentLot.status === 'open') {
-      document.getElementById('statusBadge').textContent = 'Live Auction';
-      document.getElementById('statusBadge').style.background = 'var(--terracotta)';
-      document.getElementById('bidFormWrap').style.display = 'block';
-      document.getElementById('closedMsg').style.display = 'none';
-    } else if (currentLot.status === 'closed' || currentLot.status === 'sold') {
-      document.getElementById('statusBadge').textContent = 'Auction Closed';
-      document.getElementById('statusBadge').style.background = 'var(--text-muted)';
-      document.getElementById('bidFormWrap').style.display = 'none';
-      document.getElementById('closedMsg').style.display = 'block';
-    } else {
-      document.getElementById('statusBadge').textContent = 'Preview';
-      document.getElementById('statusBadge').style.background = 'var(--text-muted)';
-      document.getElementById('bidFormWrap').style.display = 'none';
-      document.getElementById('closedMsg').style.display = 'block';
-      document.getElementById('closedMsg').innerHTML = '<p style="text-align: center; font-weight: 600; color: var(--text-muted);">Bidding opens soon</p>';
-    }
-    
-    // Bid history
-    const historyEl = document.getElementById('bidHistory');
-    historyEl.innerHTML = '';
-    
-    if (currentLot.bids.length > 0) {
-      currentLot.bids.forEach(bid => {
-        const li = document.createElement('li');
-        const bidderName = bid.is_you ? 'You' : 'Anonymous';
-        const time = new Date(bid.created_at).toLocaleString();
-        li.innerHTML = `
+
+      // Bid history
+      const historyEl = document.getElementById('bidHistory');
+      historyEl.innerHTML = '';
+
+      if (currentLot.bids.length > 0) {
+        currentLot.bids.forEach(bid => {
+          const li = document.createElement('li');
+          const bidderName = bid.is_you ? 'You' : 'Anonymous';
+          const time = new Date(bid.created_at).toLocaleString();
+          li.innerHTML = `
           <div>
             <span class="amount">${formatPrice(bid.amount)}</span>
             <span> by ${bidderName}</span>
           </div>
           <span class="time">${time}</span>
         `;
-        historyEl.appendChild(li);
-      });
+          historyEl.appendChild(li);
+        });
+      } else {
+        historyEl.innerHTML = '<li>No bids yet. Be the first to bid!</li>';
+      }
+
+      // Bid button
+      const placeBidBtn = document.getElementById('placeBidBtn');
+      if (placeBidBtn) {
+        placeBidBtn.onclick = async () => {
+          if (!currentUser) {
+            showToast('Login Required', 'Please login to place a bid');
+            window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+            return;
+          }
+          const ok = await hasRequiredConsents();
+          if (ok) {
+            showBidModal(minBidAmount);
+          } else {
+            showConsentModal(minBidAmount);
+          }
+        };
+      }
+
+      wireSaveButton();
+
+      // Zoom
+      let zoomed = false;
+      const zoomBtn = document.getElementById('zoomBtn');
+      if (zoomBtn) {
+        zoomBtn.onclick = () => {
+          const img = document.getElementById('artImage');
+          zoomed = !zoomed;
+          img.style.transform = zoomed ? 'scale(2)' : 'scale(1)';
+          img.parentElement.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
+        };
+      }
+    }
+
+    // Run
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
     } else {
-      historyEl.innerHTML = '<li>No bids yet. Be the first to bid!</li>';
+      init();
     }
-    
-    // Bid button
-    const placeBidBtn = document.getElementById('placeBidBtn');
-    if (placeBidBtn) {
-      placeBidBtn.onclick = async () => {
-        if (!currentUser) {
-          showToast('Login Required', 'Please login to place a bid');
-          window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
-          return;
-        }
-        const ok = await hasRequiredConsents();
-        if (ok) {
-          showBidModal(minBidAmount);
-        } else {
-          showConsentModal(minBidAmount);
-        }
-      };
-    }
-    
-    wireSaveButton();
-
-    // Zoom
-    let zoomed = false;
-    const zoomBtn = document.getElementById('zoomBtn');
-    if (zoomBtn) {
-      zoomBtn.onclick = () => {
-        const img = document.getElementById('artImage');
-        zoomed = !zoomed;
-        img.style.transform = zoomed ? 'scale(2)' : 'scale(1)';
-        img.parentElement.style.cursor = zoomed ? 'zoom-out' : 'zoom-in';
-      };
-    }
-  }
-
-  // Run
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
-  }
-</script>
-<script src="site.js" data-nav-only></script>
+  </script>
+  <script src="site.js" data-nav-only></script>
 </body>
-</html>
 
+</html>

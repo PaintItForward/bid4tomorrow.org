@@ -87,6 +87,18 @@
             margin-bottom: 0.5rem;
         }
 
+        .winning-badge.due {
+            background: rgba(153, 135, 49, 0.16);
+            color: var(--ochre-gold-dark, #7a691e);
+            border-color: rgba(153, 135, 49, 0.35);
+        }
+
+        .winning-badge.overdue {
+            background: rgba(180, 40, 40, 0.12);
+            color: var(--crimson, #b42828);
+            border-color: rgba(180, 40, 40, 0.3);
+        }
+
         .winning-lot {
             font-family: 'Playfair Display', Georgia, serif;
             font-size: 1.2rem;
@@ -98,7 +110,12 @@
         .winning-artwork {
             font-size: 0.9rem;
             color: var(--text-muted);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .winning-deadline {
+            font-size: 0.85rem;
+            color: var(--text-muted);
         }
 
         .winning-amount {
@@ -148,10 +165,15 @@
             transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
         }
 
-        .stripe-btn:hover {
+        .stripe-btn:hover:not(:disabled) {
             background: var(--ochre-gold-dark);
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(153, 135, 49, 0.3);
+        }
+
+        .stripe-btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
         }
 
         .empty-state {
@@ -257,17 +279,15 @@
             }
         }
     </style>
-  <link rel="stylesheet" href="nav.css">
+    <link rel="stylesheet" href="nav.css">
 </head>
 <body>
 
-<!-- ═══════════════════════════ NAVIGATION ═══════════════════════════ -->
-<!-- ═══════════════════════════ WINNING BIDS SECTION ═══════════════════════════ -->
 <main class="winning-section">
     <div class="container">
         <div class="winning-header">
             <h1>Winning Bids</h1>
-            <p>Congratulations! Here are the lots where you're currently the highest bidder</p>
+            <p>Track your leading bids and complete payment for won auction lots</p>
         </div>
 
         <div class="winning-card">
@@ -283,7 +303,6 @@
     </div>
 </main>
 
-<!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
 <footer role="contentinfo">
   <div class="footer-inner">
     <div class="footer-top">
@@ -334,7 +353,6 @@
   </div>
 </footer>
 
-<!-- Dark mode toggle -->
 <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
   <svg id="toggle-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
 </button>
@@ -343,37 +361,19 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-    // ─────────────────────────────────────────────────────────────
-    // Supabase config
-    // ─────────────────────────────────────────────────────────────
     const SUPABASE_URL = 'https://zezgamocqdkqfaqzompd.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InplemdhbW9jcWRrcWZhcXpvbXBkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3NzA5NzgsImV4cCI6MjEwMzM0Njk3OH0.Wqvn694Nxg1MtF9orvXeCeNTGN2facW-Lxp5T7qzewQ';
-
-    // NOTE: `window.supabase` is the library namespace created by the CDN script above.
-    // Our own client instance MUST use a different name, otherwise we shadow the global.
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // ─────────────────────────────────────────────────────────────
-    // Stripe — replace the placeholder before going live.
-    // Payment Links accept ?client_reference_id=... which is passed through
-    // to the Stripe webhook so you can match a payment to a lot.
-    // ─────────────────────────────────────────────────────────────
-    const STRIPE_PLACEHOLDER = 'https://buy.stripe.com/your_payment_link_here';
-    const STRIPE_PAYMENT_LINK = STRIPE_PLACEHOLDER;
-
-    // ─────────────────────────────────────────────────────────────
-    // Helpers
-    // ─────────────────────────────────────────────────────────────
     function showToast(message, type = 'success') {
         const container = document.getElementById('toastContainer');
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
         toast.innerText = message;
         container.appendChild(toast);
-        setTimeout(() => toast.remove(), 3000);
+        setTimeout(() => toast.remove(), 4500);
     }
 
-    // Escape anything that gets interpolated into innerHTML.
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
             '&': '&amp;',
@@ -384,9 +384,26 @@
         }[ch]));
     }
 
-    // ─────────────────────────────────────────────────────────────
+    function formatDateTime(iso) {
+        if (!iso) return '';
+        return new Date(iso).toLocaleString(undefined, {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+        });
+    }
+
+    // Handle Stripe redirect feedback
+    const params = new URLSearchParams(window.location.search);
+    const paymentResult = params.get('payment');
+    if (paymentResult === 'success') {
+        showToast('Payment received! Your confirmation email will arrive shortly.', 'success');
+        window.history.replaceState({}, '', 'winning-bids.html');
+    } else if (paymentResult === 'cancelled') {
+        showToast('Checkout was cancelled. You can complete payment anytime before your 48-hour deadline.', 'error');
+        window.history.replaceState({}, '', 'winning-bids.html');
+    }
+
     // Dark mode
-    // ─────────────────────────────────────────────────────────────
     const darkBtn = document.getElementById('dark-toggle');
     const iconEl = document.getElementById('toggle-icon');
     const moonPath = '<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>';
@@ -405,112 +422,173 @@
         localStorage.setItem('darkMode', document.body.classList.contains('dark'));
     });
 
-    // ─────────────────────────────────────────────────────────────
     // Mobile nav
-    // ─────────────────────────────────────────────────────────────
-
-// ─────────────────────────────────────────────────────────────
-// Mobile nav
-// ─────────────────────────────────────────────────────────────
-const navToggleBtn = document.getElementById('nav-toggle');
-const navLinks = document.getElementById('nav-links');
-
-if (navToggleBtn && navLinks) {
-    navToggleBtn.addEventListener('click', function () {
-        navLinks.classList.toggle('open');
-        this.setAttribute(
-            'aria-expanded',
-            navLinks.classList.contains('open')
-        );
-    });
-
-    navLinks.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            navToggleBtn.setAttribute('aria-expanded', 'false');
+    const navToggleBtn = document.getElementById('nav-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (navToggleBtn && navLinks) {
+        navToggleBtn.addEventListener('click', function () {
+            navLinks.classList.toggle('open');
+            this.setAttribute('aria-expanded', navLinks.classList.contains('open'));
         });
-    });
-}
+        navLinks.querySelectorAll('a').forEach((a) => {
+            a.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                navToggleBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
 
-    // ─────────────────────────────────────────────────────────────
-    // Payments — one delegated listener for every "Pay Now" button
-    // ─────────────────────────────────────────────────────────────
-    document.getElementById('winningContainer').addEventListener('click', (event) => {
+    // Payments — call create-checkout-session Edge Function
+    document.getElementById('winningContainer').addEventListener('click', async (event) => {
         const btn = event.target.closest('.stripe-btn');
         if (!btn) return;
 
-        if (STRIPE_PAYMENT_LINK === STRIPE_PLACEHOLDER) {
-            showToast('Payment link is not configured yet. Please contact us.', 'error');
-            return;
+        const winnerId = btn.dataset.winnerId;
+        if (!winnerId) return;
+
+        const originalText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Starting Checkout...';
+
+        try {
+            const { data: sessionData } = await supabaseClient.auth.getSession();
+            const token = sessionData?.session?.access_token;
+            if (!token) {
+                window.location.href = 'login.html?redirect=winning-bids.html';
+                return;
+            }
+
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/create-checkout-session`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({ winner_id: winnerId })
+            });
+
+            const payload = await res.json();
+            if (!res.ok || !payload?.url) {
+                showToast(payload?.error || 'Could not start Stripe checkout.', 'error');
+                btn.disabled = false;
+                btn.textContent = originalText;
+                return;
+            }
+
+            window.location.href = payload.url;
+        } catch (err) {
+            showToast('Network error starting checkout. Please try again.', 'error');
+            btn.disabled = false;
+            btn.textContent = originalText;
         }
-
-        const lot = btn.dataset.lot || '';
-        const url = new URL(STRIPE_PAYMENT_LINK);
-        if (lot) url.searchParams.set('client_reference_id', lot);
-
-        window.open(url.toString(), '_blank', 'noopener,noreferrer');
     });
 
-    // ─────────────────────────────────────────────────────────────
-    // Load winning bids
-    // ─────────────────────────────────────────────────────────────
     async function loadWinningBids() {
         const loadingState = document.getElementById('loadingState');
         const container = document.getElementById('winningContainer');
         const emptyState = document.getElementById('emptyState');
 
-        // 1. Require a signed-in user.
         const { data: authData, error: authError } = await supabaseClient.auth.getUser();
-        const user = authData?.user;
-
-        if (authError || !user) {
+        if (authError || !authData?.user) {
             window.location.href = 'login.html?redirect=winning-bids.html';
             return;
         }
 
-        // 2. Fetch this user's winning bids via the scoped RPC.
-        //    (The `bids` table is not directly readable, which is correct.)
-        const { data: wins, error: winsError } = await supabaseClient
-            .rpc('get_my_winning_bids');
+        const [wonRes, leadingRes] = await Promise.all([
+            supabaseClient.rpc('get_my_won_lots'),
+            supabaseClient.rpc('get_my_winning_bids')
+        ]);
 
         loadingState.style.display = 'none';
 
-        if (winsError) {
-            showToast('Error loading winning bids: ' + winsError.message, 'error');
+        if (wonRes.error && leadingRes.error) {
+            showToast('Error loading winning bids: ' + (wonRes.error.message || leadingRes.error.message), 'error');
             return;
         }
 
-        if (!Array.isArray(wins) || wins.length === 0) {
+        const wonLots = Array.isArray(wonRes.data) ? wonRes.data : [];
+        const wonLotIds = new Set(wonLots.map((w) => w.lot_id));
+        const liveLeading = (Array.isArray(leadingRes.data) ? leadingRes.data : [])
+            .filter((b) => !wonLotIds.has(b.lot_id));
+
+        if (wonLots.length === 0 && liveLeading.length === 0) {
             emptyState.style.display = 'block';
             return;
         }
 
-        container.innerHTML = wins.map((w) => {
+        const wonHtml = wonLots.map((w) => {
             const lotNumber = w.lot_number ?? 'N/A';
-            const title     = w.artwork_title || 'Untitled Artwork';
-            const artist    = w.artist_name || 'Unknown Artist';
-            const myAmount  = Number(w.my_amount) || 0;
-            const nextMin   = Number(w.next_minimum) || 0;
+            const title = w.artwork_title || 'Untitled Artwork';
+            const artist = w.artist_name || 'Unknown Artist';
+            const price = Number(w.final_price) || 0;
+            const currency = (w.currency || 'cad').toUpperCase();
+            const isPaid = w.payment_status === 'paid' || w.payment_status === 'fulfilled';
+
+            let badgeClass = 'due';
+            let badgeText = 'Payment Due';
+            let subText = w.payment_due_at ? `Pay by ${formatDateTime(w.payment_due_at)}` : 'Payment pending';
+
+            if (isPaid) {
+                badgeClass = '';
+                badgeText = 'Paid';
+                subText = w.paid_at ? `Paid on ${formatDateTime(w.paid_at)}` : 'Payment confirmed';
+            } else if (w.payment_status === 'processing') {
+                badgeClass = 'due';
+                badgeText = 'Processing';
+                subText = 'Payment is being confirmed';
+            } else if (w.is_overdue) {
+                badgeClass = 'overdue';
+                badgeText = 'Deadline Expired';
+                subText = w.payment_due_at ? `Expired ${formatDateTime(w.payment_due_at)}` : 'Payment deadline expired';
+            } else if (w.payment_status === 'not_notified') {
+                badgeClass = 'due';
+                badgeText = 'Won — Preparing Invoice';
+                subText = 'Checkout will be available shortly';
+            }
 
             return `
                 <div class="winning-row">
                     <div class="winning-info">
-                        <div class="winning-badge">Winning</div>
+                        <div class="winning-badge ${badgeClass}">${escapeHtml(badgeText)}</div>
+                        <div class="winning-lot">Lot #${escapeHtml(lotNumber)}</div>
+                        <div class="winning-artwork">${escapeHtml(title)} — ${escapeHtml(artist)}</div>
+                        <div class="winning-deadline">${escapeHtml(subText)}</div>
+                    </div>
+                    <div class="winning-amount">$${price.toLocaleString()} ${escapeHtml(currency)}</div>
+                    <div class="winning-actions">
+                        <a href="artwork-detail.html?lot_id=${encodeURIComponent(w.lot_id)}" class="winning-view-link">View</a>
+                        ${w.can_pay ? `<button type="button" class="stripe-btn" data-winner-id="${escapeHtml(w.winner_id)}">Pay Now</button>` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const leadingHtml = liveLeading.map((w) => {
+            const lotNumber = w.lot_number ?? 'N/A';
+            const title = w.artwork_title || 'Untitled Artwork';
+            const artist = w.artist_name || 'Unknown Artist';
+            const myAmount = Number(w.my_amount) || 0;
+            const nextMin = Number(w.next_minimum) || 0;
+
+            return `
+                <div class="winning-row">
+                    <div class="winning-info">
+                        <div class="winning-badge">Currently Leading</div>
                         <div class="winning-lot">Lot #${escapeHtml(lotNumber)}</div>
                         <div class="winning-artwork">${escapeHtml(title)} — ${escapeHtml(artist)}</div>
                     </div>
                     <div class="winning-amount">$${myAmount.toLocaleString()} CAD</div>
                     <div class="winning-next-min">Min next bid: $${nextMin.toLocaleString()}</div>
                     <div class="winning-actions">
-                        <a href="artwork-detail.html?lot_id=${item.lot_id}" class="winning-view-link">View</a>
-                        <button type="button" class="stripe-btn" data-lot="${escapeHtml(lotNumber)}">Pay Now</button>
+                        <a href="artwork-detail.html?lot_id=${encodeURIComponent(w.lot_id)}" class="winning-view-link">View</a>
                     </div>
                 </div>
             `;
         }).join('');
+
+        container.innerHTML = wonHtml + leadingHtml;
     }
 
-    // Initial load
     loadWinningBids();
 </script>
 <script src="site.js" data-nav-only></script>

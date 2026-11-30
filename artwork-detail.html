@@ -987,6 +987,7 @@
     // CONSENT CHECK
     // =======================================================
 
+
     async function hasRequiredConsents() {
       if (!currentUser) return false;
 
@@ -994,13 +995,12 @@
         const required = [
           'bidder_terms',
           'payment_policy',
-          'privacy_notice',
           'binding_bids'
         ];
 
         const { data, error } = await supabaseClient
           .from('consents')
-          .select('consent_type')
+          .select('consent_type, document_version')
           .eq('user_id', currentUser.id)
           .eq('document_version', CONSENT_DOCUMENT_VERSION)
           .eq('granted', true)
@@ -1015,7 +1015,24 @@
           (data || []).map(row => row.consent_type)
         );
 
-        return required.every(type => granted.has(type));
+        // Privacy acknowledgement is recorded separately at signup.
+        const { data: privacyRows, error: privacyError } = await supabaseClient
+          .from('consents')
+          .select('consent_type')
+          .eq('user_id', currentUser.id)
+          .eq('consent_type', 'privacy_notice')
+          .eq('granted', true);
+
+        if (privacyError) {
+          console.error('Privacy consent check failed:', privacyError);
+          return false;
+        }
+
+        const hasPrivacyAcknowledgement =
+          (privacyRows || []).length > 0;
+
+        return required.every(type => granted.has(type))
+          && hasPrivacyAcknowledgement;
 
       } catch (error) {
         console.error('Consent check error:', error);
@@ -1023,13 +1040,32 @@
       }
     }
 
+
     // =======================================================
     // CONSENT MODAL (fallback for users without stored consents)
     // =======================================================
 
-    function showConsentModal(minBid) {
+
+    async function showConsentModal(minBid) {
       const existing = document.getElementById('consentModal');
       if (existing) existing.remove();
+
+      // Check whether the user already acknowledged the Privacy Notice at signup.
+      const { data: privacyRows, error: privacyError } = await supabaseClient
+        .from('consents')
+        .select('id')
+        .eq('user_id', currentUser.id)
+        .eq('consent_type', 'privacy_notice')
+        .eq('granted', true)
+        .limit(1);
+
+      // If the check fails, ask for acknowledgement rather than skipping it.
+      const needsPrivacyAcknowledgement =
+        !!privacyError || !privacyRows || privacyRows.length === 0;
+
+      if (privacyError) {
+        console.error('Privacy consent lookup failed:', privacyError);
+      }
 
       const overlay = document.createElement('div');
       overlay.id = 'consentModal';
@@ -1091,13 +1127,15 @@
           </span>
         </label>
 
-        <label style="display:flex; gap:0.65rem; margin-bottom:1rem;">
-          <input type="checkbox" id="cmAckPrivacy">
-          <span>
-            I acknowledge the
-            <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.
-          </span>
-        </label>
+        ${needsPrivacyAcknowledgement ? `
+          <label style="display:flex; gap:0.65rem; margin-bottom:1rem;">
+            <input type="checkbox" id="cmAckPrivacy">
+            <span>
+              I acknowledge the
+              <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>.
+            </span>
+          </label>
+        ` : ''}
 
         <label style="display:flex; gap:0.65rem;">
           <input type="checkbox" id="cmAckBinding">
@@ -1159,15 +1197,19 @@
       document.getElementById('cmAcceptBtn').addEventListener('click', async () => {
         const agreeTerms = document.getElementById('cmAgreeTerms').checked;
         const agreePayment = document.getElementById('cmAgreePayment').checked;
-        const ackPrivacy = document.getElementById('cmAckPrivacy').checked;
         const ackBinding = document.getElementById('cmAckBinding').checked;
+
+        const privacyCheckbox = document.getElementById('cmAckPrivacy');
+        const ackPrivacy = !needsPrivacyAcknowledgement ||
+          (privacyCheckbox && privacyCheckbox.checked);
+
         const marketing = document.getElementById('cmMarketing').checked;
 
         const errorEl = document.getElementById('cmError');
         const btn = document.getElementById('cmAcceptBtn');
 
         if (!agreeTerms || !agreePayment || !ackPrivacy || !ackBinding) {
-          errorEl.textContent = 'Please accept all four required items.';
+          errorEl.textContent = 'Please accept all required items.';
           errorEl.style.display = 'block';
           return;
         }
@@ -1193,13 +1235,6 @@
           },
           {
             user_id: currentUser.id,
-            consent_type: 'privacy_notice',
-            document_version: CONSENT_DOCUMENT_VERSION,
-            granted: true,
-            source: 'artwork_detail'
-          },
-          {
-            user_id: currentUser.id,
             consent_type: 'binding_bids',
             document_version: CONSENT_DOCUMENT_VERSION,
             granted: true,
@@ -1213,6 +1248,17 @@
             source: 'artwork_detail'
           }
         ];
+
+        // Only save a new Privacy Notice acknowledgement if one was needed.
+        if (needsPrivacyAcknowledgement) {
+          rows.push({
+            user_id: currentUser.id,
+            consent_type: 'privacy_notice',
+            document_version: CONSENT_DOCUMENT_VERSION,
+            granted: true,
+            source: 'artwork_detail'
+          });
+        }
 
         const { error } = await supabaseClient
           .from('consents')

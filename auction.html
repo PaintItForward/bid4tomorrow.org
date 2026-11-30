@@ -1520,7 +1520,7 @@ async function getActiveAuction() {
           .from('lots')
           .select('*')
           .eq('auction_id', auctionId)
-          .eq('status', 'preview')
+          .in('status', ['preview', 'open'])
           .order('lot_number', { ascending: true });
 
         if (simpleError) {

@@ -742,7 +742,8 @@
     const FALL_2026_AUCTION_ID = '101afb93-7d37-4276-8602-026acbda56ed';
     const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/your_payment_link_here';
     const CONSENT_DOCUMENT_VERSION = 'v1.1-draft';
-
+const PRIVACY_NOTICE_DOCUMENT_VERSION = 'V.2';
+const MARKETING_CONSENT_DOCUMENT_VERSION = 'v1.0-draft';
     let currentUser = null;
     let currentLot = null;
     let isLotSaved = false;
@@ -1243,7 +1244,7 @@
           {
             user_id: currentUser.id,
             consent_type: 'marketing',
-            document_version: CONSENT_DOCUMENT_VERSION,
+            document_version: MARKETING_CONSENT_DOCUMENT_VERSION,
             granted: marketing,
             source: 'artwork_detail'
           }
@@ -1254,7 +1255,7 @@
           rows.push({
             user_id: currentUser.id,
             consent_type: 'privacy_notice',
-            document_version: CONSENT_DOCUMENT_VERSION,
+            document_version: PRIVACY_NOTICE_DOCUMENT_VERSION,
             granted: true,
             source: 'artwork_detail'
           });

@@ -306,7 +306,9 @@
     const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
 
     // Document version identifier. Bump only when the published documents materially change.
-    const CONSENT_DOCUMENT_VERSION = 'v1.0-draft';
+    const WEBSITE_TERMS_DOCUMENT_VERSION = 'website-terms-draft';
+    const PRIVACY_NOTICE_DOCUMENT_VERSION = 'V.2';
+    const MARKETING_CONSENT_DOCUMENT_VERSION = 'v1.0-draft';
 
     // Get form elements
     const signupForm = document.getElementById('signupForm');
@@ -366,7 +368,11 @@
                 website_terms: agreeWebsiteTerms,
                 privacy_notice: ackPrivacy,
                 marketing: optMarketing,
-                document_version: CONSENT_DOCUMENT_VERSION
+                document_versions: {
+                  website_terms: WEBSITE_TERMS_DOCUMENT_VERSION,
+                  privacy_notice: PRIVACY_NOTICE_DOCUMENT_VERSION,
+                  marketing: MARKETING_CONSENT_DOCUMENT_VERSION
+                }
               }
             }
           }

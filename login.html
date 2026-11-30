@@ -259,51 +259,66 @@
           return;
         }
 
-        const version = typeof cv1.document_version === 'string'
-          ? cv1.document_version
-          : 'v1.0-draft';
+const versions = cv1.document_versions || {};
+const legacyVersion = typeof cv1.document_version === 'string'
+  ? cv1.document_version
+  : 'v1.0-draft';
 
-        const rows = [];
+const rows = [];
 
-        // Required consents: only record if actually true.
-        if (cv1.bidder_terms === true) {
-          rows.push({
-            user_id: user.id,
-            consent_type: 'bidder_terms',
-            document_version: version,
-            granted: true,
-            source: 'signup'
-          });
-        }
-        if (cv1.privacy_notice === true) {
-          rows.push({
-            user_id: user.id,
-            consent_type: 'privacy_notice',
-            document_version: version,
-            granted: true,
-            source: 'signup'
-          });
-        }
-        if (cv1.binding_bids === true) {
-          rows.push({
-            user_id: user.id,
-            consent_type: 'binding_bids',
-            document_version: version,
-            granted: true,
-            source: 'signup'
-          });
-        }
+// Website Terms
+if (cv1.website_terms === true) {
+  rows.push({
+    user_id: user.id,
+    consent_type: 'website_terms',
+    document_version: versions.website_terms || legacyVersion,
+    granted: true,
+    source: 'signup'
+  });
+}
 
-        // Marketing: record either way (opt-in or opt-out) with timestamp.
-        if (typeof cv1.marketing === 'boolean') {
-          rows.push({
-            user_id: user.id,
-            consent_type: 'marketing',
-            document_version: version,
-            granted: cv1.marketing,
-            source: 'signup'
-          });
-        }
+// Privacy Notice
+if (cv1.privacy_notice === true) {
+  rows.push({
+    user_id: user.id,
+    consent_type: 'privacy_notice',
+    document_version: versions.privacy_notice || legacyVersion,
+    granted: true,
+    source: 'signup'
+  });
+}
+
+// Older accounts that may have stored bidder consent at signup
+if (cv1.bidder_terms === true) {
+  rows.push({
+    user_id: user.id,
+    consent_type: 'bidder_terms',
+    document_version: legacyVersion,
+    granted: true,
+    source: 'signup'
+  });
+}
+
+if (cv1.binding_bids === true) {
+  rows.push({
+    user_id: user.id,
+    consent_type: 'binding_bids',
+    document_version: legacyVersion,
+    granted: true,
+    source: 'signup'
+  });
+}
+
+// Marketing: record either opt-in or opt-out.
+if (typeof cv1.marketing === 'boolean') {
+  rows.push({
+    user_id: user.id,
+    consent_type: 'marketing',
+    document_version: versions.marketing || legacyVersion,
+    granted: cv1.marketing,
+    source: 'signup'
+  });
+}
 
         if (rows.length === 0) return;
 

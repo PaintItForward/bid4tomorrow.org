@@ -27,7 +27,7 @@ var FOOTER = {
   'Explore': [
     ['About Us', 'about.html'],
     ['Our Branches', 'branches.html'],
-    ['Fall 26 Auction', 'auction.html'],
+    ['Decemeber 26 Auction', 'auction.html'],
     ['Gallery', 'index.html#artwork'],
     ['Causes We Support', 'index.html#causes'],
     ['FAQ', 'index.html#faq']

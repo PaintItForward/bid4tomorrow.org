@@ -6,7 +6,7 @@ function initSite() {
   var NAV = [                                   // Shared primary navigation for every page
     ['About Us', 'about.html'],
     ['Our Branches', 'branches.html'],
-    ['Fall 26 Auction', 'auction.html', 'nav-badge-pill']
+    ['December 26 Auction', 'auction.html', 'nav-badge-pill']
   ];
   var EXPLORE = [                               // "Explore" dropdown (home-page sections)
     ['Gallery', 'index.html#artwork'], ['Events', 'index.html#auctions'], ['How It Works', 'index.html#how-it-works'],

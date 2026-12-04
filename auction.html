@@ -1126,7 +1126,7 @@
         </div>
 
         <div class="auction-status-banner">
-          ⏳ Auction Status: <span id="auctionStatusText">Preview — Bidding Opens Soon</span>
+          ⏳ Auction Status: <span id="auctionStatusText">Loading...</span>
         </div>
       </div>
     </header>
@@ -1205,40 +1205,40 @@
 
     const STRIPE_PAYMENT_LINK = 'https://buy.stripe.com/your_payment_link_here'; // TODO: Replace with actual Stripe link
     // Get the currently active auction from Supabase
-// Get the currently active auction from Supabase
-async function getActiveAuction() {
-  const { data, error } = await supabaseClient
-    .from('auctions')
-    .select('id, title, starts_at, ends_at')
-    .eq('status', 'live')
-    .order('starts_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    // Get the currently active auction from Supabase
+    async function getActiveAuction() {
+      const { data, error } = await supabaseClient
+        .from('auctions')
+        .select('id, title, starts_at, ends_at')
+        .eq('status', 'live')
+        .order('starts_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
 
-  if (error) {
-    console.error('Error retrieving active auction:', error);
-    return null;
-  }
+      if (error) {
+        console.error('Error retrieving active auction:', error);
+        return null;
+      }
 
-  if (!data) {
-    console.log('No active auction found.');
-    return null;
-  }
+      if (!data) {
+        console.log('No active auction found.');
+        return null;
+      }
 
-  activeAuction = data;
+      activeAuction = data;
 
-  // Update the page heading
-  document.getElementById('auctionTitle').textContent = data.title;
-  document.getElementById('auctionBadge').textContent =
-    `${data.title} · Student Charity Auction`;
+      // Update the page heading
+      document.getElementById('auctionTitle').textContent = data.title;
+      document.getElementById('auctionBadge').textContent =
+        `${data.title} · Student Charity Auction`;
 
-  // Update browser tab title
-  document.title = `${data.title} · Bid For Tomorrow`;
+      // Update browser tab title
+      document.title = `${data.title} · Bid For Tomorrow`;
 
-  console.log('Active auction loaded:', data.title);
+      console.log('Active auction loaded:', data.title);
 
-  return data;
-}
+      return data;
+    }
     // =======================================================
     // 2. THEME
     // =======================================================
@@ -1752,6 +1752,22 @@ async function getActiveAuction() {
 
       // Retrieve lots belonging to that auction
       LOTS = await fetchLots(auction.id);
+
+      // Update auction status banner based on lot statuses
+      const auctionStatusText = document.getElementById('auctionStatusText');
+
+      if (auctionStatusText) {
+        const hasOpenLots = LOTS.some(lot => lot.status === 'open');
+        const hasPreviewLots = LOTS.some(lot => lot.status === 'preview');
+
+        if (hasOpenLots) {
+          auctionStatusText.textContent = 'Bidding Open';
+        } else if (hasPreviewLots) {
+          auctionStatusText.textContent = 'Preview — Bidding Opens Soon';
+        } else {
+          auctionStatusText.textContent = 'No Lots Available';
+        }
+      }
 
       if (loaderWrap) loaderWrap.classList.add('hidden');
 
